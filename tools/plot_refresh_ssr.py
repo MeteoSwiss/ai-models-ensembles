@@ -53,7 +53,7 @@ PAIRS = [
     ),
 ]
 
-# GraphCast all-weights refresh (2026-10-07, talk-only; not in the paper figure).
+# GraphCast all-weights refresh (2026-10-07; in the paper figure since revision 1).
 GC_PAIR = (
     f"{BASE}/graphcast_all/spatial_mean_ssr/spatial_ssr.csv",
     f"{BASE}/graphcast_p6c_reseed/spatial_mean_ssr/spatial_ssr.csv",
@@ -69,10 +69,10 @@ def var_mean(path: str) -> pd.DataFrame:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--with-graphcast", action="store_true")
+    ap.add_argument("--without-graphcast", action="store_true", help="submitted-version figure")
     ap.add_argument("--out", default=OUT, help="output path without extension")
     args = ap.parse_args()
-    pairs = PAIRS + [GC_PAIR] if args.with_graphcast else PAIRS
+    pairs = PAIRS if args.without_graphcast else PAIRS + [GC_PAIR]
 
     fig, ax = plt.subplots(figsize=(7.5, 5.0))
     ax.axhline(1.0, color="0.5", lw=1.2, ls="-", zorder=0)

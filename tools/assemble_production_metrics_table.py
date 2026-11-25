@@ -547,7 +547,7 @@ def main():
     L.append("  \\caption{Production-grid (112 initialisations $\\times$ 10 members, 2023-2024)")
     L.append("           multi-metric calibration for the seven production baselines plus the")
     L.append("           classical IFS-ENS reference, the deployment-scale pendant to")
-    L.append("           Tab.~\\ref{tab:calibration}. Two lead blocks (120, 240\\,h); 7-variable")
+    L.append("           Table~\\ref{tab:calibration}. Two lead blocks (120, 240\\,h); 7-variable")
     L.append(
         "           mean (3D variables averaged over $p\\in\\{500,850\\}$\\,hPa first; LSD over"
     )
@@ -558,7 +558,7 @@ def main():
     L.append(
         "           \\textbf{Bold}: per-metric per-lead optimum across the eight rows, decided before rounding. IFS-ENS"
     )
-    L.append("           is excluded from ES/VS/SIGK and $W_1$ (its WeatherBench-2 forecasts carry")
+    L.append("           is excluded from ES/VS/SIGK and $W_1$ (its WeatherBench~2 forecasts carry")
     L.append(
         "           archive NaN gaps in every variable, leaving too few jointly-complete initialisations).}"
     )

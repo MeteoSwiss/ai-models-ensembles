@@ -562,7 +562,7 @@ def f3_cascading_combined(
     cbar.set_ticks(np.arange(990, 1025, 10))
     for ext in ("pdf",):
         o = FIGS / f"{out}.{ext}"
-        fig.savefig(o, dpi=140, bbox_inches="tight")
+        fig.savefig(o, dpi=300, bbox_inches="tight")  # AMS: >= 300 dpi rasters
     print(f"-> {o}")
     plt.close(fig)
 
@@ -734,7 +734,7 @@ def f4_storm_relative_composite(
     fig.tight_layout(rect=[0, 0.08, 1, 0.98])
     for ext in ("pdf",):
         out = FIGS / f"milton_F4_storm_relative_composite.{ext}"
-        fig.savefig(out, dpi=140, bbox_inches="tight")
+        fig.savefig(out, dpi=300, bbox_inches="tight")  # AMS: >= 300 dpi rasters
     print(f"-> {out}")
 
 

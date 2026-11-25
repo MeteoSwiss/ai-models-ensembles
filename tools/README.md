@@ -23,13 +23,16 @@ Conventions:
 | `../figures/draw_perturbation_schematic.py`, `../figures/draw_phase3_schematic.py` | `perturbation_schematic.pdf`, `phase3_schematic.pdf` | none |
 | `plot_headline_crpss_vs_lead_8way.py` | `headline_crpss_vs_lead_8way.pdf` (`--with-aifs-det`: talk variant in `talk/`) | intercomparison CSV, AIFS CRPS CSVs, climatology + persistence JSON |
 | `plot_7way_spatial_mean_ssr.py` | `tier1b_7way_spatial_mean_ssr.pdf` | `baselines/*/spatial_mean_ssr/spatial_ssr.csv` |
-| `plot_refresh_ssr.py` | `refresh_frozen_vs_refresh_ssr.pdf` (`--with-graphcast --out <path>`: talk variant) | spatial-mean SSR of the frozen and `_p6c_reseed` runs |
+| `plot_refresh_ssr.py` | `refresh_frozen_vs_refresh_ssr.pdf` (`--without-graphcast`: submitted version) | spatial-mean SSR of the frozen and `_p6c_reseed` runs |
 | `plot_bivariate.py` (needs `swissclim-evaluations`) | `bivariate_Tq_500hPa_7way.pdf`, `bivariate_geostrophic_500hPa.pdf` | `eval/multivariate/*.npz`, `eval_milton/multivariate/*.npz` |
 | `plot_spectrogram_delta_2row.py` | `spectrogram_delta_z500_7way.pdf` | `eval/energy_spectra/*bundle*.npz` |
 | `plot_rank_histograms.py` | `rank_histograms_240h.pdf` | `analysis/rank_histograms/rank_hist_*.npz` (`compute_rank_histograms.py`) |
 | `plot_spread_error.py` | `spread_error.pdf` | `analysis/spread_error_all.csv` (`spread_error_binned.py`) |
 | `plot_milton_member_spread_maps.py` | `milton_F8_member_spread_maps_96h.pdf` | forecast zarrs (HPC only) |
 | `milton/figures_milton.py`, `milton/plot_aifs_wt_vs_ic_spread.py` | `milton_F1..F5`, `milton_F9_*` | see [milton/README.md](milton/README.md) |
+| `plot_spread_rmse_vs_lead.py` | `spread_rmse_vs_lead.pdf` (revision 1) | `analysis/revision1/scores/ens_*.csv` (`compute_per_init_scores.py`) |
+| `member_bias_and_stability.py` | `member_bias.pdf`, `stability_table.tex` (revision 1) | `analysis/revision1/scores/{ens,mem}_*.csv` |
+| `plot_ic_vs_weight.py` | `ic_vs_weight.pdf` (revision 1) | `analysis/revision1/scores/ens_*.csv` of the full-grid IC arms + `ic_sweep_best_alpha.json` |
 
 ## Paper tables
 
@@ -42,9 +45,15 @@ Conventions:
 | `patch_calibration_lsd.py [--write]` | LSD cells of `calibration_basis_table.tex` | per-run `energy_ratios_3d_*` CSVs |
 | `make_ic_decomp_table.py` | `ic_decomp_table.tex` | `data/ic_decomp_4bb.csv` |
 | `make_rival_validation_table.py` | `rival_validation_table.tex` | `analysis/per_init_crps_production_v2.csv` + per-init climatology JSON |
+| `ic_sweep_table.py` | `ic_sweep_table.tex` + `analysis/revision1/ic_sweep_best_alpha.json` (revision 1) | `analysis/revision1/scores{,_sweep}/ens_*.csv` + per-init climatology JSON |
+| `ar1_refresh_table.py` | `ar1_refresh_table.tex` (revision 1) | `analysis/revision1/scores{,_sweep}/{ens,mem}_*.csv` |
+| `ic_vs_weight_bootstrap.py` | `analysis/revision1/ic_vs_weight_bootstrap.json` + stdout: block-bootstrap CIs of the weight-vs-IC and AR(1)-vs-frozen CRPSS gaps quoted in sections 4c/4d (revision 1) | `analysis/revision1/scores{,_sweep}/ens_*.csv` + `ic_sweep_best_alpha.json` |
 
 ## Compute jobs (Clariden, via `submit_*.sh`)
 
+- Revision 1: `compute_per_init_scores.py` (per-init CRPS/MSE/variance/member means/KE for any arm set),
+  `calibrate_rfp_amplitude.py` (random-field beta), `submit_revision_runs.sh` (inference arms, see
+  `docs/EXPERIMENTS.md`).
 - CRPS / CRPSS: `compute_per_init_crps.py`, `compute_climatology_crps_vs_eval.py`,
   `compute_climatology_1990_2019.py`, `crpss_common_sample.py`, `block_bootstrap_crpss.py`,
   `calibration_crpss.py`, `compute_perturbation_uplift.py` (+ `submit_uplift_multilead.sh`).

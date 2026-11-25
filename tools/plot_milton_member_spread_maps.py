@@ -246,7 +246,7 @@ def main():
     FIGS.mkdir(parents=True, exist_ok=True)
     for ext in ("pdf",):
         out = FIGS / f"{args.out}.{ext}"
-        fig.savefig(out, dpi=150, bbox_inches="tight")
+        fig.savefig(out, dpi=300, bbox_inches="tight")  # AMS: >= 300 dpi rasters
         print(f"-> {out}")
 
 

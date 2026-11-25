@@ -45,6 +45,11 @@ parser.add_argument(
     help="Talk variant: add the unperturbed AIFS (sigma=0, single-member CRPS = MAE) as a grey line",
 )
 parser.add_argument(
+    "--with-persistence",
+    action="store_true",
+    help="Draw the persistence curve (off in the paper figure; its values are printed)",
+)
+parser.add_argument(
     "--out", type=Path, default=None, help="Output PDF path (a PNG is written alongside)"
 )
 cli = parser.parse_args()
@@ -277,9 +282,22 @@ if PERSISTENCE_JSON.exists():
         if v is not None and 0 < lead <= 360:
             pers_x.append(lead)
             pers_y.append(v)
-    ax.plot(
-        pers_x, pers_y, label="Persistence", color="black", linestyle=":", linewidth=1.0, alpha=0.7
+    print(
+        "Persistence CRPSS: "
+        + ", ".join(
+            f"{x} h {y:.2f}" for x, y in zip(pers_x, pers_y) if x in (6, 12, 24, 72, 120, 240, 360)
+        )
     )
+    if cli.with_persistence:
+        ax.plot(
+            pers_x,
+            pers_y,
+            label="Persistence",
+            color="black",
+            linestyle=":",
+            linewidth=1.0,
+            alpha=0.7,
+        )
 else:
     print(f"WARN: {PERSISTENCE_JSON} missing; skipping persistence reference curve")
 ax.axhline(0, color="black", linewidth=1.0, linestyle="--", alpha=0.6, label="Climatology")

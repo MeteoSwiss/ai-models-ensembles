@@ -81,18 +81,21 @@ lines = [
     r"  \centering \small",
     r"  \setlength{\tabcolsep}{5pt}",
     r"  \renewcommand{\arraystretch}{1.15}",
-    r"  \caption{Out-of-sample validation of the runner-up configurations. Each "
-    r"production baseline is scored against the ablation cells that fell within the "
-    r"$\pm0.02$ CRPSS band of it, on the independent 112-init grid and on the "
-    r"initialisations the pair has in common. $\Delta$ is rival minus winner, so a "
-    r"positive value would mean the ablation picked the weaker cell. The selection "
-    r"criterion is CRPSS at 240\,h (sec.~\ref{sec:methods-phases}).}",
+    r"  \caption{Production-grid check of the runner-up configurations. Each "
+    r"production baseline is scored against the runner-up configurations of its "
+    r"ablation, on the 112-init production grid and on the "
+    r"initialisations the pair has in common. The production grid played no part in "
+    r"selecting the winners, but this comparison is made on it, so it is not an "
+    r"independent test of the runner-ups. $\Delta$ is runner-up minus winner, so a "
+    r"positive value would mean the ablation picked the weaker configuration. The "
+    r"selection criterion is CRPSS at 240\,h "
+    r"(section~\sssref{sec:methods-framework}{sec:methods-phases}).}",
     r"  \label{tab:rival-validation}",
     r"  \begin{tabular}{@{}l l r rr rr@{}}",
     r"    \toprule",
     r"    & & & \multicolumn{2}{c}{\textbf{120\,h}} & \multicolumn{2}{c}{\textbf{240\,h}} \\",
     r"    \cmidrule(lr){4-5} \cmidrule(lr){6-7}",
-    r"    \textbf{Winner} & \textbf{Rival} & \textbf{$n$} & "
+    r"    \textbf{Winner} & \textbf{Runner-up} & \textbf{$n$} & "
     r"\textbf{winner} & \textbf{$\Delta$} & \textbf{winner} & \textbf{$\Delta$} \\",
     r"    \midrule",
 ]
