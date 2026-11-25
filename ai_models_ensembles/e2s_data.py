@@ -15,6 +15,7 @@ The e2s `DataSource` protocol is duck-typed: any callable with signature
 
 from __future__ import annotations
 
+import os
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -266,9 +267,208 @@ def build_data_source(spec: str, materialise: bool = False) -> Any:
     return cls()
 
 
+# -- Additive initial-condition perturbations around the ERA5 analysis ---------
+#
+# Two IC arms that keep the base analysis (ERA5 from ARCO or CDS, exactly as in
+# the weight-only runs) and add a per-member perturbation field, scaled by an
+# inference-time amplitude:
+#
+#   eda_recentred : IFS-ENS perturbed analysis minus the 50-member mean at the
+#                   same time, i.e. the EDA/SV perturbation re-centred on ERA5.
+#                   Unlike `ifs_ens_member_ic_source`, the unperturbed state is
+#                   ERA5, so no IFS-minus-ERA5 analysis offset enters the IC.
+#   rfp           : random-field perturbation (Magnusson et al. 2009): the
+#                   difference of two ERA5 states drawn at random from other
+#                   years within +-30 days of the init's calendar date. Needs
+#                   no ensemble data assimilation.
+#
+# Only the atmospheric fields an EDA perturbs are touched; static, land-surface
+# and forcing fields stay at the base analysis.
+
+PERTURBED_IC_VARS: frozenset[str] = frozenset(
+    {
+        "10m_u_component_of_wind",
+        "10m_v_component_of_wind",
+        "100m_u_component_of_wind",
+        "100m_v_component_of_wind",
+        "2m_temperature",
+        "mean_sea_level_pressure",
+        "surface_pressure",
+        "total_column_water_vapour",
+        "geopotential",
+        "temperature",
+        "u_component_of_wind",
+        "v_component_of_wind",
+        "specific_humidity",
+        "vertical_velocity",
+    }
+)
+
+RFP_WINDOW_DAYS = 30
+RFP_HOURS = (0, 6, 12, 18)
+# Random states come from the 1990-2019 ERA5 climatology (the CRPSS reference
+# period), read from the local hourly 0.25 deg WeatherBench-2 archive
+# (1959-2021, 37 levels; same env override as tools/_env.py).
+RFP_POOL = os.environ.get(
+    "AIENS_WB2_ORIGINAL", "/capstor/store/cscs/swissai/weatherbench/weatherbench2_original"
+)
+RFP_YEARS = tuple(range(1990, 2020))
+
+
+def _mix64(*parts: int) -> int:
+    """splitmix64-style avalanche of several integers into one 63-bit seed."""
+    mults = (0x9E3779B97F4A7C15, 0xD1B54A32D192ED03, 0xF1357AEA2E62A9C5, 0xA24BAED4963EE407)
+    z = 0
+    for i, p in enumerate(parts):
+        z = (z + int(p) * mults[i % len(mults)]) & 0xFFFFFFFFFFFFFFFF
+    z = ((z ^ (z >> 30)) * 0xBF58476D1CE4E5B9) & 0xFFFFFFFFFFFFFFFF
+    z = ((z ^ (z >> 27)) * 0x94D049BB133111EB) & 0xFFFFFFFFFFFFFFFF
+    return (z ^ (z >> 31)) & 0x7FFFFFFFFFFFFFFF
+
+
+def _select_field(da: xr.DataArray, level: int | None) -> xr.DataArray | None:
+    """Select one (variable, level) channel; None if the level does not match."""
+    if "level" in da.dims:
+        if level is None or level not in set(int(x) for x in da["level"].values):
+            return None
+        return da.sel(level=level)
+    return None if level is not None else da
+
+
+class AdditivePerturbedSource:
+    """Base data source plus an additive per-channel perturbation.
+
+    `pert_fn(time, long_name, level)` returns the perturbation on the base grid
+    (latitude 90..-90, longitude 0..359.75 at 0.25 deg) or None to leave that
+    channel unperturbed. Every requested time (e.g. T-6h and T for two-step
+    models) is perturbed by the same callable.
+    """
+
+    def __init__(self, base: Any, pert_fn: Any, grid: tuple[np.ndarray, np.ndarray]) -> None:
+        self.base = base
+        self.pert_fn = pert_fn
+        self.grid_lat, self.grid_lon = grid
+
+    def __call__(
+        self,
+        time: datetime | np.datetime64 | np.ndarray,
+        variable: str | list[str],
+    ) -> xr.DataArray:
+        da = self.base(time, variable)
+        lat_name = "lat" if "lat" in da.dims else "latitude"
+        lon_name = "lon" if "lon" in da.dims else "longitude"
+        if not (
+            np.allclose(da[lat_name].values, self.grid_lat)
+            and np.allclose(da[lon_name].values, self.grid_lon)
+        ):
+            raise ValueError("base source grid does not match the perturbation grid")
+        arr = np.array(da.values, copy=True)
+        tdim = da.dims.index("time")
+        vdim = da.dims.index("variable")
+        n_pert = 0
+        for ti, t in enumerate(da["time"].values):
+            for vi, v in enumerate(da["variable"].values):
+                long_name, level = _e2s_var_to_long(str(v))
+                if long_name not in PERTURBED_IC_VARS:
+                    continue
+                p = self.pert_fn(np.datetime64(t, "ns"), long_name, level)
+                if p is None:
+                    continue
+                idx = [slice(None)] * arr.ndim
+                idx[tdim] = ti
+                idx[vdim] = vi
+                arr[tuple(idx)] += p.astype(arr.dtype)
+                n_pert += 1
+        print(f"[IC] perturbed {n_pert} (time, channel) slices of {arr.shape}", flush=True)
+        return da.copy(data=arr)
+
+
+def eda_recentred_pert(ic_ds: xr.Dataset, ens_index: int, amplitude: float) -> Any:
+    """IFS-ENS perturbation of member `ens_index`, re-centred on the ensemble mean.
+
+    `ic_ds` is the SwissClim-format perturbed-analysis store (ensemble,
+    init_time, [level,] latitude, longitude). The store keeps all 50 members in
+    one chunk per (time, level), so the mean costs no extra read.
+    """
+
+    def fn(t: np.datetime64, long_name: str, level: int | None) -> np.ndarray | None:
+        if long_name not in PERTURBED_IC_VARS or long_name not in ic_ds.data_vars:
+            return None
+        da = _select_field(ic_ds[long_name], level)
+        if da is None or "init_time" not in da.dims:
+            return None
+        ens = da.sel(init_time=t).values.astype(np.float64)
+        return amplitude * (ens[ens_index] - ens.mean(axis=0))
+
+    return fn
+
+
+def rfp_pert(
+    init_time: datetime,
+    member_id: int,
+    seed: int,
+    amplitude: float,
+    beta: float,
+    pool: str = RFP_POOL,
+) -> tuple[Any, tuple[datetime, datetime]]:
+    """Random-field perturbation: amplitude * beta * (X(t_a) - X(t_b)).
+
+    t_a and t_b are drawn per (init, member) from the 00/06/12/18 UTC ERA5
+    states of two different years in RFP_YEARS (1990-2019), within
+    +-RFP_WINDOW_DAYS of the init's calendar date. For the earlier input time of
+    a two-step model the pair is shifted by the same offset, so the
+    perturbation tendency is itself a difference of ERA5 tendencies. `beta`
+    scales the raw difference to the IFS-EDA perturbation amplitude. Fields are
+    cached per (variable, time): the archive stores all levels of a 3D variable
+    in one chunk, so each chunk is read once per member.
+    """
+    from datetime import timedelta
+
+    store = xr.open_zarr(pool, consolidated=True)
+    init_hours = int((init_time - datetime(1970, 1, 1)).total_seconds()) // 3600
+    rng = np.random.default_rng(_mix64(seed + member_id, init_hours, 10_000))
+    ya, yb = (int(y) for y in rng.choice(RFP_YEARS, size=2, replace=False))
+    offsets = [
+        timedelta(days=k, hours=h)
+        for k in range(-RFP_WINDOW_DAYS, RFP_WINDOW_DAYS + 1)
+        for h in RFP_HOURS
+    ]
+    anchor = init_time.replace(hour=0, minute=0)
+    t_a = anchor.replace(year=ya) + offsets[rng.integers(len(offsets))]
+    t_b = anchor.replace(year=yb) + offsets[rng.integers(len(offsets))]
+    init64 = np.datetime64(init_time, "ns")
+    cache: dict[tuple[str, np.datetime64], xr.DataArray] = {}
+
+    def field(long_name: str, tt: np.datetime64, level: int | None) -> np.ndarray | None:
+        key = (long_name, tt)
+        if key not in cache:
+            da = store[long_name]
+            if "time" not in da.dims:
+                return None
+            cache[key] = da.sel(time=tt).load()
+        da = _select_field(cache[key], level)
+        return None if da is None else da.values.astype(np.float64)
+
+    def fn(t: np.datetime64, long_name: str, level: int | None) -> np.ndarray | None:
+        if long_name not in PERTURBED_IC_VARS or long_name not in store.data_vars:
+            return None
+        offset = int((t - init64).astype("timedelta64[s]").astype(int))
+        xa = field(long_name, np.datetime64(t_a + timedelta(seconds=offset), "ns"), level)
+        xb = field(long_name, np.datetime64(t_b + timedelta(seconds=offset), "ns"), level)
+        if xa is None or xb is None:
+            return None
+        return amplitude * beta * (xa - xb)
+
+    return fn, (t_a, t_b)
+
+
 __all__ = [
+    "RFP_POOL",
+    "AdditivePerturbedSource",
     "XarrayDataSource",
     "build_data_source",
+    "eda_recentred_pert",
     "fetch_initial_conditions",
     "ifs_ens_member_ic_source",
+    "rfp_pert",
 ]

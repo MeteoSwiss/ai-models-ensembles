@@ -17,6 +17,8 @@ Gated by env vars when running inside e2s_inference._model_for_member:
     SFNO_FRESH=1
     SFNO_FRESH_SIGMA=<float>          # e.g. 0.60 or 1.93
     SFNO_FRESH_MODE_CUT=<int>         # e.g. 10
+    SFNO_FRESH_AR1_TAU=<float>        # AR(1) decorrelation time in steps
+                                      # (0 = off; needs REFRESH_EVERY=1)
 """
 
 from __future__ import annotations
@@ -76,8 +78,13 @@ def install_fresh_modes_hooks(
     base_seed: int,
     refresh_every: int = 1,
     mode_skip: int = 0,
+    ar1_tau: float = 0.0,
 ) -> list:
     """Install per-call fresh-noise hooks on every SFNO spectral conv module.
+
+    With ``ar1_tau > 0`` the per-step complex noise follows a stationary AR(1)
+    process, xi_t = phi xi_{t-1} + sqrt(1 - phi^2) eta_t, phi = exp(-1 / ar1_tau),
+    which keeps the CN(0, 1) marginal of every step.
 
     Returns the list of hook handles so the caller can uninstall them.
 
@@ -102,6 +109,8 @@ def install_fresh_modes_hooks(
     saved: dict[int, torch.Tensor] = {}
     step_per_module: dict[int, int] = {}
     handles: list = []
+    ar1_phi = math.exp(-1.0 / ar1_tau) if ar1_tau > 0 else None
+    xi_state: dict[int, torch.Tensor] = {}
 
     def _make_pre(weight: torch.Tensor, mod_name: str, unit_idx: int):
         mod_id = id(weight)
@@ -115,6 +124,10 @@ def install_fresh_modes_hooks(
             # Slice perturbation to l in [mode_skip, mode_cut).
             active_width = mode_cut - mode_skip
             noise = _seeded_complex_noise(weight, active_width, base_seed, unit_idx, noise_step)
+            if ar1_phi is not None:
+                if step > 1:
+                    noise = ar1_phi * xi_state[mod_id] + math.sqrt(1.0 - ar1_phi**2) * noise
+                xi_state[mod_id] = noise
             sl = slice(mode_skip, mode_cut)
             pre_slice = weight.data[..., sl].clone()
             weight.data[..., sl] = weight.data[..., sl] * (1.0 + sigma * noise.to(weight.dtype))
@@ -183,12 +196,15 @@ def maybe_install_from_env(model, base_seed: int) -> list:
     mode_cut = int(os.environ.get("SFNO_FRESH_MODE_CUT", "0"))
     refresh_every = int(os.environ.get("SFNO_FRESH_REFRESH_EVERY", "1"))
     mode_skip = int(os.environ.get("SFNO_FRESH_MODE_SKIP", "0"))
+    ar1_tau = float(os.environ.get("SFNO_FRESH_AR1_TAU", "0"))
     if sigma <= 0 or mode_cut <= 0:
         raise ValueError(
             "SFNO_FRESH=1 but SFNO_FRESH_SIGMA or SFNO_FRESH_MODE_CUT is unset/invalid."
         )
     if refresh_every < 1:
         raise ValueError(f"SFNO_FRESH_REFRESH_EVERY={refresh_every} must be >= 1.")
+    if ar1_tau > 0 and refresh_every != 1:
+        raise ValueError("SFNO_FRESH_AR1_TAU needs SFNO_FRESH_REFRESH_EVERY=1.")
     if mode_skip < 0 or mode_skip >= mode_cut:
         raise ValueError(
             f"SFNO_FRESH_MODE_SKIP={mode_skip} must be in [0, SFNO_FRESH_MODE_CUT={mode_cut})."
@@ -200,4 +216,5 @@ def maybe_install_from_env(model, base_seed: int) -> list:
         base_seed,
         refresh_every=refresh_every,
         mode_skip=mode_skip,
+        ar1_tau=ar1_tau,
     )

@@ -20,6 +20,7 @@ assigned members sequentially.
 
 from __future__ import annotations
 
+import os
 import time
 from datetime import datetime
 from pathlib import Path
@@ -29,10 +30,14 @@ import numpy as np
 import xarray as xr
 
 from .e2s_data import (
+    RFP_POOL,
+    AdditivePerturbedSource,
     XarrayDataSource,
     build_data_source,
+    eda_recentred_pert,
     fetch_initial_conditions,
     ifs_ens_member_ic_source,
+    rfp_pert,
 )
 from .e2s_models import get_spec, load_model, steps_from_hours
 from .e2s_perturbation import (
@@ -112,6 +117,14 @@ def _filter_vars(ds: xr.Dataset, variables: list[str] | None) -> xr.Dataset:
     return ds[keep]
 
 
+def _ic_method() -> str:
+    """Additive IC perturbation method from the environment ('' = none)."""
+    method = os.environ.get("IC_METHOD", "").strip().lower()
+    if method and method not in {"eda_recentred", "rfp"}:
+        raise ValueError(f"IC_METHOD={method!r}; expected eda_recentred or rfp")
+    return method
+
+
 def _data_for_member(
     base_source: str,
     ic_magnitude: float,
@@ -127,7 +140,42 @@ def _data_for_member(
     perturbed-analysis member k (real EDA-derived IC spread); `cached_ic`
     carries the opened (lazy) store across members. This overrides
     `ic_magnitude` (synthetic Gaussian IC noise) and the base data source.
+
+    IC_METHOD=eda_recentred|rfp (env, with IC_AMPLITUDE and, for rfp,
+    IC_RFP_BETA) instead keeps the base analysis and adds a scaled per-member
+    perturbation (see `e2s_data.AdditivePerturbedSource`).
     """
+    ic_method = _ic_method()
+    if ic_method:
+        amplitude = float(os.environ["IC_AMPLITUDE"])
+        base = build_data_source(base_source)
+        if ic_method == "eda_recentred":
+            if not ic_zarr:
+                raise ValueError("IC_METHOD=eda_recentred needs --ic-zarr")
+            if cached_ic is None:
+                cached_ic = xr.open_zarr(ic_zarr)
+                if "lead_time" in cached_ic.dims:
+                    cached_ic = cached_ic.isel(lead_time=0).drop_vars("lead_time", errors="ignore")
+            n_ens = int(cached_ic.sizes["ensemble"])
+            ens_index = (member_id * max(1, n_ens // 10)) % n_ens
+            pert_fn = eda_recentred_pert(cached_ic, ens_index, amplitude)
+            grid = (cached_ic["latitude"].values, cached_ic["longitude"].values)
+            print(
+                f"[IC] eda_recentred member={member_id} ifs_ens_index={ens_index} "
+                f"amplitude={amplitude}",
+                flush=True,
+            )
+        else:
+            beta = float(os.environ["IC_RFP_BETA"])
+            pert_fn, (t_a, t_b) = rfp_pert(init_time, member_id, seed, amplitude, beta, RFP_POOL)
+            ref = xr.open_zarr(RFP_POOL, consolidated=True)
+            grid = (ref["latitude"].values, ref["longitude"].values)
+            print(
+                f"[IC] rfp member={member_id} t_a={t_a:%Y-%m-%dT%H} t_b={t_b:%Y-%m-%dT%H} "
+                f"amplitude={amplitude} beta={beta}",
+                flush=True,
+            )
+        return AdditivePerturbedSource(base, pert_fn, grid), cached_ic
     if ic_zarr:
         # Phase 5: IC zarr only carries the perturbed atmospheric vars; the
         # model also needs surface/boundary fields (d2m, soil, snow, ...)
@@ -855,7 +903,7 @@ def run_inference(
     # Pre-fetch IC data to warm fsspec cache before spawning GPU workers.
     # Skipped for Phase 5 (ic_zarr): the IC comes from a local zarr, not the
     # remote ARCO/CDS source, so there is nothing to warm.
-    if n_members > 1 and n_gpus > 1 and not ic_zarr:
+    if n_members > 1 and n_gpus > 1 and (not ic_zarr or _ic_method() == "eda_recentred"):
         _prefetch_ic_data(model_name, data_source, init_time)
 
     # try/finally so work_dir always gets removed, even on inference failure.

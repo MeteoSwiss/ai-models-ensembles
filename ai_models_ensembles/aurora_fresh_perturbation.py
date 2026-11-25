@@ -11,10 +11,13 @@ Gated by env vars when running inside e2s_inference._model_for_member:
     AURORA_FRESH=1
     AURORA_FRESH_SIGMA=<float>             # e.g. 0.025 or 0.035
     AURORA_FRESH_REFRESH_EVERY=<int>       # default 1
+    AURORA_FRESH_AR1_TAU=<float>           # AR(1) decorrelation time in steps
+                                           # (0 = off; needs REFRESH_EVERY=1)
 """
 
 from __future__ import annotations
 
+import math
 import os
 
 import torch
@@ -99,12 +102,15 @@ def install_fresh_encoder_hooks(
     sigma: float,
     base_seed: int,
     refresh_every: int = 1,
+    ar1_tau: float = 0.0,
 ) -> list:
     """Install pre/post hooks on the discovered Aurora encoder submodule.
 
     Returns the list of hook handles so the caller can uninstall them.
     Every learnable parameter under the discovered encoder subtree gets
-    multiplicative noise.
+    multiplicative noise. With ``ar1_tau > 0`` the per-step noise follows a
+    stationary AR(1) process, xi_t = phi xi_{t-1} + sqrt(1 - phi^2) eta_t with
+    phi = exp(-1 / ar1_tau), instead of a block refresh.
     """
     encoder = _find_encoder(model)
     params = [(name, p) for name, p in encoder.named_parameters() if p.requires_grad]
@@ -113,6 +119,8 @@ def install_fresh_encoder_hooks(
 
     saved: dict[int, torch.Tensor] = {}
     step_counter = {"i": 0}
+    ar1_phi = math.exp(-1.0 / ar1_tau) if ar1_tau > 0 else None
+    xi_state: dict[int, torch.Tensor] = {}
 
     def pre_hook(module, inputs):
         step_counter["i"] += 1
@@ -122,6 +130,10 @@ def install_fresh_encoder_hooks(
         for unit_idx, (name, p) in enumerate(params):
             saved[id(p)] = p.data.clone()
             noise = _seeded_noise_like(p, base_seed, unit_idx, noise_step)
+            if ar1_phi is not None:
+                if step > 1:
+                    noise = ar1_phi * xi_state[unit_idx] + math.sqrt(1.0 - ar1_phi**2) * noise
+                xi_state[unit_idx] = noise
             p.data.mul_(1.0 + sigma * noise)
         if step == 1:
             sample = params[0][1]
@@ -144,7 +156,7 @@ def install_fresh_encoder_hooks(
     ]
     print(
         f"[AURORA_FRESH] installed encoder hooks "
-        f"(sigma={sigma}, refresh_every={refresh_every}, "
+        f"(sigma={sigma}, refresh_every={refresh_every}, ar1_tau={ar1_tau}, "
         f"base_seed={base_seed}, n_params={len(params)})",
         flush=True,
     )
@@ -157,8 +169,13 @@ def maybe_install_from_env(model, base_seed: int) -> list:
         return []
     sigma = float(os.environ.get("AURORA_FRESH_SIGMA", "0.0"))
     refresh_every = int(os.environ.get("AURORA_FRESH_REFRESH_EVERY", "1"))
+    ar1_tau = float(os.environ.get("AURORA_FRESH_AR1_TAU", "0"))
     if sigma <= 0:
         raise ValueError("AURORA_FRESH=1 but AURORA_FRESH_SIGMA is unset/invalid.")
     if refresh_every < 1:
         raise ValueError(f"AURORA_FRESH_REFRESH_EVERY={refresh_every} must be >= 1.")
-    return install_fresh_encoder_hooks(model, sigma, base_seed, refresh_every=refresh_every)
+    if ar1_tau > 0 and refresh_every != 1:
+        raise ValueError("AURORA_FRESH_AR1_TAU needs AURORA_FRESH_REFRESH_EVERY=1.")
+    return install_fresh_encoder_hooks(
+        model, sigma, base_seed, refresh_every=refresh_every, ar1_tau=ar1_tau
+    )
