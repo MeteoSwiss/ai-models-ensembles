@@ -10,9 +10,11 @@ this repo adds the perturbations, model registry, Slurm scripts, one GH200 conta
 Humans start at `README.md` and `docs/` (HANDOVER, EXPERIMENTS, DATA, REPRODUCING, ENVIRONMENT, HPC). This file
 and `.claude/` (see `.claude/README.md`) hold the condensed conventions and the logbook of findings.
 
-## Status (2026-11-02, handover)
-- Paper submitted (AMS AIES, resubmitted after technical check 2026-09-18), no reviews yet. Release `v1.0.0`
-  (= `69e3f9f`) = reported results; do not move it, tag revision code `v1.1.0`+.
+## Status
+- Paper submitted (AMS AIES, resubmitted after technical check 2026-09-18). Release `v1.0.0` (= `69e3f9f`) =
+  submitted results; do not move it. Revision 1 code (IC-only comparison, AR(1) weight noise, calibration and
+  member-bias diagnostics) is branch `revision-1`, to be tagged `v1.1.0`; paper notes gitignored under
+  `.claude/*/paper/`.
 - Original author unreachable from December 2026. Data stays on Clariden, owned by `sadamov`, readable by group
   `s83`. Open items: `docs/HANDOVER.md` section 4.
 
@@ -27,7 +29,9 @@ and `.claude/` (see `.claude/README.md`) hold the condensed conventions and the 
 
 ## CSCS / Clariden
 - Slurm account `ab016` (`a122` is frozen, QOS stop). Scripts use `--account="${AIENS_ACCOUNT:-ab016}"`.
-  Partitions `debug` (1.5 h, 1 job), `normal` (12 h), `xfer` (data movement). 4x GH200 per node, aarch64 SM 9.0.
+  Partitions `normal` (12 h; QOS caps ALL users at ~350 nodes -> `QOSGrpNodeLimit`), `preemptable` (24 h, same
+  priority, no cap, stoppable by highprio: submit with `--requeue`), `debug` (testing ONLY: CSCS forbids
+  production runs there, monitored), `xfer` (data movement). 4x GH200 per node, aarch64 SM 9.0.
 - `$STORE` = `/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles` (`AIENS_STORE`). Login-node `$STORE`
   points elsewhere; always use the AIENS default. Scratch `AIENS_SCRATCH` (`/iopsstor/scratch/cscs/sadamov`) is
   purged without notice: durable outputs go to `$STORE/analysis/` (`ANALYSIS` in `tools/_env.py`).
@@ -49,6 +53,9 @@ and `.claude/` (see `.claude/README.md`) hold the condensed conventions and the 
   (8 per-module sbatch; NEVER without an experiment: that submits 100+ jobs); intercomp `evaluate_baselines.sh intercompare`.
 - SFNO SIGSEGV escape hatch: `PER_INIT=1 bash scripts/submit_all_inference.sh ...`. AIFS/AIFS-ENS: CDS ICs, keep the
   persistent cache `$STORE/e2s_cache_backup` (only copy, do not delete). History: `.claude/reference/project-conventions.md`.
+- Revision arms: `tools/submit_revision_runs.sh <model> <arm> [sweep|full]`, arms `ic_rc_a<A>` (IFS-ENS pert. re-centred
+  on ERA5), `ic_rfp_a<A>` (random fields, beta in `analysis/revision1/rfp_beta.json`), `ar1_t<TAU>`; scores
+  `tools/compute_per_init_scores.py`. Details `docs/EXPERIMENTS.md` (Revision 1).
 - Eval modules: maps, wd_kde, energy_spectra (LSD), multivariate (bivariate), probabilistic (CRPS/SSR),
   deterministic (RMSE), ssim, fss. ETS dropped 2026-05-27.
 
@@ -85,6 +92,10 @@ and `.claude/` (see `.claude/README.md`) hold the condensed conventions and the 
 - Figure/table inputs vendored in `tools/data/store/` (mirror of `$STORE` paths); refresh it when a mirrored
   file is regenerated (`tools/data/README.md`). After any figure change diff the legend against the committed PDF.
 - Geopotential is plotted in m2/s2, never as height (`.claude/rules/plot-units.md`).
+- Figures: AMS needs >= 300 dpi rasters on the PAGE (check main.pdf with fitz `get_image_rects`). Overwriting a
+  PDF on capstor can leave the old tail behind its `%%EOF` (seen for Milton F8/F9): validate regenerated PDFs.
+  Milton figure inputs default to purged scratch: run `tools/milton/figures_milton.py` with
+  `AIENS_SCRATCH=$STORE/analysis`.
 
 ## Reproducibility
 - Seeds: weights `seed + member_id`, IC `seed + member_id + 10_000`, rollout `_seed_rngs(seed + member_id)`;

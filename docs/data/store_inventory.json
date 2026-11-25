@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-02 13:12 UTC",
+ "generated": "2026-11-25 17:38 UTC",
  "store": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles",
  "experiments": [
   {
@@ -6323,6 +6323,118 @@
    }
   },
   {
+   "key": "baselines/aifs_ar1_t12",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aifs_ar1_t12",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "317 GB",
+   "catalog": {
+    "key": "baselines/aifs_ar1_t12",
+    "status": "paper",
+    "description": "Revision 1 AR(1) weight noise on the production group (AIFS decoder), decorrelation 12 steps (3 days), sigma budget-matched to the frozen production sigma at T=40 (appendix A). 16-init sweep subset, 10 members, 0-240 h. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/aifs_ar1_t4",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aifs_ar1_t4",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "317 GB",
+   "catalog": {
+    "key": "baselines/aifs_ar1_t4",
+    "status": "paper",
+    "description": "Revision 1 AR(1) weight noise on the production group (AIFS decoder), decorrelation 4 steps (1 day), sigma budget-matched to the frozen production sigma at T=40 (appendix A). 16-init sweep subset, 10 members, 0-240 h. tools/submit_revision_runs.sh."
+   }
+  },
+  {
    "key": "baselines/aifs_det",
    "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aifs_det",
    "forecast_zarrs": 112,
@@ -6478,6 +6590,342 @@
     "key": "baselines/aifs_ic_only_truncated_2026-08-28",
     "status": "failed run",
     "description": "Single init of aifs_ic_only written truncated during the 2026-08-28 capstor incident (plus its leftover _e2s_work member zarrs). Re-run into aifs_ic_only; kept as evidence. Not used."
+   }
+  },
+  {
+   "key": "baselines/aifs_ic_rc_a1",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aifs_ic_rc_a1",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "321 GB",
+   "catalog": {
+    "key": "baselines/aifs_ic_rc_a1",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, AIFS (single 1.1): IFS-ENS perturbation (member 5m+1 minus 50-member mean) re-centred on the ERA5 analysis, amplitude 1, no weight noise (IC_METHOD=eda_recentred). 16-init sweep subset (00 UTC day 3, 12 UTC day 6 of each production month block), 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/aifs_ic_rc_a2",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aifs_ic_rc_a2",
+   "forecast_zarrs": 112,
+   "n_inits": 112,
+   "init_range": [
+    "20230102_0000",
+    "20241008_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "2.2 TB",
+   "catalog": {
+    "key": "baselines/aifs_ic_rc_a2",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, AIFS (single 1.1): IFS-ENS perturbation (member 5m+1 minus 50-member mean) re-centred on the ERA5 analysis, amplitude 2, no weight noise (IC_METHOD=eda_recentred). 16-init sweep subset (00 UTC day 3, 12 UTC day 6 of each production month block), 10 members, 0-240 h; selected amplitude (best 240 h CRPSS), so extended to all 112 production inits. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/aifs_ic_rc_a4",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aifs_ic_rc_a4",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "321 GB",
+   "catalog": {
+    "key": "baselines/aifs_ic_rc_a4",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, AIFS (single 1.1): IFS-ENS perturbation (member 5m+1 minus 50-member mean) re-centred on the ERA5 analysis, amplitude 4, no weight noise (IC_METHOD=eda_recentred). 16-init sweep subset (00 UTC day 3, 12 UTC day 6 of each production month block), 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/aifs_ic_rfp_a1",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aifs_ic_rfp_a1",
+   "forecast_zarrs": 112,
+   "n_inits": 112,
+   "init_range": [
+    "20230102_0000",
+    "20241008_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "2.2 TB",
+   "catalog": {
+    "key": "baselines/aifs_ic_rfp_a1",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, AIFS (single 1.1): random-field perturbation (Magnusson et al. 2009), difference of two random 1990-2019 ERA5 states (+-30 days of the init date) scaled by beta=0.0829 (total-energy match, analysis/revision1/rfp_beta.json) and amplitude 1, no weight noise (IC_METHOD=rfp). 16-init sweep subset, 10 members, 0-240 h; selected amplitude (best 240 h CRPSS), so extended to all 112 production inits. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/aifs_ic_rfp_a2",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aifs_ic_rfp_a2",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "321 GB",
+   "catalog": {
+    "key": "baselines/aifs_ic_rfp_a2",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, AIFS (single 1.1): random-field perturbation (Magnusson et al. 2009), difference of two random 1990-2019 ERA5 states (+-30 days of the init date) scaled by beta=0.0829 (total-energy match, analysis/revision1/rfp_beta.json) and amplitude 2, no weight noise (IC_METHOD=rfp). 16-init sweep subset, 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/aifs_ic_rfp_a4",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aifs_ic_rfp_a4",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "321 GB",
+   "catalog": {
+    "key": "baselines/aifs_ic_rfp_a4",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, AIFS (single 1.1): random-field perturbation (Magnusson et al. 2009), difference of two random 1990-2019 ERA5 states (+-30 days of the init date) scaled by beta=0.0829 (total-energy match, analysis/revision1/rfp_beta.json) and amplitude 4, no weight noise (IC_METHOD=rfp). 16-init sweep subset, 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
    }
   },
   {
@@ -6856,6 +7304,118 @@
    }
   },
   {
+   "key": "baselines/aurora_ar1_t12",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aurora_ar1_t12",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 720,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "720x1440 lat 90.00..-89.75",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "320 GB",
+   "catalog": {
+    "key": "baselines/aurora_ar1_t12",
+    "status": "paper",
+    "description": "Revision 1 AR(1) weight noise on the production group (Aurora encoder), decorrelation 12 steps (3 days), sigma budget-matched to the frozen production sigma at T=40 (appendix A). 16-init sweep subset, 10 members, 0-240 h. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/aurora_ar1_t4",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aurora_ar1_t4",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 720,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "720x1440 lat 90.00..-89.75",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "319 GB",
+   "catalog": {
+    "key": "baselines/aurora_ar1_t4",
+    "status": "paper",
+    "description": "Revision 1 AR(1) weight noise on the production group (Aurora encoder), decorrelation 4 steps (1 day), sigma budget-matched to the frozen production sigma at T=40 (appendix A). 16-init sweep subset, 10 members, 0-240 h. tools/submit_revision_runs.sh."
+   }
+  },
+  {
    "key": "baselines/aurora_enc_s044",
    "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aurora_enc_s044",
    "forecast_zarrs": 112,
@@ -7143,6 +7703,342 @@
     "key": "baselines/aurora_ic_only",
     "status": "paper",
     "description": "IC-only arm: IFS-ENS perturbed analyses as ICs, weight noise off. 112 production inits (days 2-8 of Jan/Apr/Jul/Oct 2023+2024, 00/12 UTC), 10 members, 0-360 h. Separates IC from weight spread (Tab. ic_decomp)."
+   }
+  },
+  {
+   "key": "baselines/aurora_ic_rc_a1",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aurora_ic_rc_a1",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 720,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "720x1440 lat 90.00..-89.75",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "321 GB",
+   "catalog": {
+    "key": "baselines/aurora_ic_rc_a1",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, Aurora (0.25 pretrained): IFS-ENS perturbation (member 5m+1 minus 50-member mean) re-centred on the ERA5 analysis, amplitude 1, no weight noise (IC_METHOD=eda_recentred). 16-init sweep subset (00 UTC day 3, 12 UTC day 6 of each production month block), 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/aurora_ic_rc_a2",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aurora_ic_rc_a2",
+   "forecast_zarrs": 112,
+   "n_inits": 112,
+   "init_range": [
+    "20230102_0000",
+    "20241008_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 720,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "720x1440 lat 90.00..-89.75",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "2.3 TB",
+   "catalog": {
+    "key": "baselines/aurora_ic_rc_a2",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, Aurora (0.25 pretrained): IFS-ENS perturbation (member 5m+1 minus 50-member mean) re-centred on the ERA5 analysis, amplitude 2, no weight noise (IC_METHOD=eda_recentred). 16-init sweep subset (00 UTC day 3, 12 UTC day 6 of each production month block), 10 members, 0-240 h; selected amplitude (best 240 h CRPSS), so extended to all 112 production inits. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/aurora_ic_rc_a4",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aurora_ic_rc_a4",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 720,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "720x1440 lat 90.00..-89.75",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "322 GB",
+   "catalog": {
+    "key": "baselines/aurora_ic_rc_a4",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, Aurora (0.25 pretrained): IFS-ENS perturbation (member 5m+1 minus 50-member mean) re-centred on the ERA5 analysis, amplitude 4, no weight noise (IC_METHOD=eda_recentred). 16-init sweep subset (00 UTC day 3, 12 UTC day 6 of each production month block), 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/aurora_ic_rfp_a1",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aurora_ic_rfp_a1",
+   "forecast_zarrs": 112,
+   "n_inits": 112,
+   "init_range": [
+    "20230102_0000",
+    "20241008_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 720,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "720x1440 lat 90.00..-89.75",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "2.3 TB",
+   "catalog": {
+    "key": "baselines/aurora_ic_rfp_a1",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, Aurora (0.25 pretrained): random-field perturbation (Magnusson et al. 2009), difference of two random 1990-2019 ERA5 states (+-30 days of the init date) scaled by beta=0.0829 (total-energy match, analysis/revision1/rfp_beta.json) and amplitude 1, no weight noise (IC_METHOD=rfp). 16-init sweep subset, 10 members, 0-240 h; selected amplitude (best 240 h CRPSS), so extended to all 112 production inits. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/aurora_ic_rfp_a2",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aurora_ic_rfp_a2",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 720,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "720x1440 lat 90.00..-89.75",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "321 GB",
+   "catalog": {
+    "key": "baselines/aurora_ic_rfp_a2",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, Aurora (0.25 pretrained): random-field perturbation (Magnusson et al. 2009), difference of two random 1990-2019 ERA5 states (+-30 days of the init date) scaled by beta=0.0829 (total-energy match, analysis/revision1/rfp_beta.json) and amplitude 2, no weight noise (IC_METHOD=rfp). 16-init sweep subset, 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/aurora_ic_rfp_a4",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/aurora_ic_rfp_a4",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 720,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "720x1440 lat 90.00..-89.75",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "322 GB",
+   "catalog": {
+    "key": "baselines/aurora_ic_rfp_a4",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, Aurora (0.25 pretrained): random-field perturbation (Magnusson et al. 2009), difference of two random 1990-2019 ERA5 states (+-30 days of the init date) scaled by beta=0.0829 (total-energy match, analysis/revision1/rfp_beta.json) and amplitude 4, no weight noise (IC_METHOD=rfp). 16-init sweep subset, 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
    }
   },
   {
@@ -7574,6 +8470,342 @@
    }
   },
   {
+   "key": "baselines/graphcast_ic_rc_a1",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/graphcast_ic_rc_a1",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "322 GB",
+   "catalog": {
+    "key": "baselines/graphcast_ic_rc_a1",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, GraphCast (operational): IFS-ENS perturbation (member 5m+1 minus 50-member mean) re-centred on the ERA5 analysis, amplitude 1, no weight noise (IC_METHOD=eda_recentred). 16-init sweep subset (00 UTC day 3, 12 UTC day 6 of each production month block), 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/graphcast_ic_rc_a2",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/graphcast_ic_rc_a2",
+   "forecast_zarrs": 112,
+   "n_inits": 112,
+   "init_range": [
+    "20230102_0000",
+    "20241008_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "2.3 TB",
+   "catalog": {
+    "key": "baselines/graphcast_ic_rc_a2",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, GraphCast (operational): IFS-ENS perturbation (member 5m+1 minus 50-member mean) re-centred on the ERA5 analysis, amplitude 2, no weight noise (IC_METHOD=eda_recentred). 16-init sweep subset (00 UTC day 3, 12 UTC day 6 of each production month block), 10 members, 0-240 h; selected amplitude (best 240 h CRPSS), so extended to all 112 production inits. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/graphcast_ic_rc_a4",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/graphcast_ic_rc_a4",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "322 GB",
+   "catalog": {
+    "key": "baselines/graphcast_ic_rc_a4",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, GraphCast (operational): IFS-ENS perturbation (member 5m+1 minus 50-member mean) re-centred on the ERA5 analysis, amplitude 4, no weight noise (IC_METHOD=eda_recentred). 16-init sweep subset (00 UTC day 3, 12 UTC day 6 of each production month block), 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/graphcast_ic_rfp_a1",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/graphcast_ic_rfp_a1",
+   "forecast_zarrs": 112,
+   "n_inits": 112,
+   "init_range": [
+    "20230102_0000",
+    "20241008_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "2.3 TB",
+   "catalog": {
+    "key": "baselines/graphcast_ic_rfp_a1",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, GraphCast (operational): random-field perturbation (Magnusson et al. 2009), difference of two random 1990-2019 ERA5 states (+-30 days of the init date) scaled by beta=0.0829 (total-energy match, analysis/revision1/rfp_beta.json) and amplitude 1, no weight noise (IC_METHOD=rfp). 16-init sweep subset, 10 members, 0-240 h; selected amplitude (best 240 h CRPSS), so extended to all 112 production inits. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/graphcast_ic_rfp_a2",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/graphcast_ic_rfp_a2",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "322 GB",
+   "catalog": {
+    "key": "baselines/graphcast_ic_rfp_a2",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, GraphCast (operational): random-field perturbation (Magnusson et al. 2009), difference of two random 1990-2019 ERA5 states (+-30 days of the init date) scaled by beta=0.0829 (total-energy match, analysis/revision1/rfp_beta.json) and amplitude 2, no weight noise (IC_METHOD=rfp). 16-init sweep subset, 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/graphcast_ic_rfp_a4",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/graphcast_ic_rfp_a4",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "322 GB",
+   "catalog": {
+    "key": "baselines/graphcast_ic_rfp_a4",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, GraphCast (operational): random-field perturbation (Magnusson et al. 2009), difference of two random 1990-2019 ERA5 states (+-30 days of the init date) scaled by beta=0.0829 (total-energy match, analysis/revision1/rfp_beta.json) and amplitude 4, no weight noise (IC_METHOD=rfp). 16-init sweep subset, 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
+   }
+  },
+  {
    "key": "baselines/graphcast_m2g",
    "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/graphcast_m2g",
    "forecast_zarrs": 112,
@@ -7684,8 +8916,8 @@
    "size": "2.2 TB",
    "catalog": {
     "key": "baselines/graphcast_p6c_reseed",
-    "status": "talk only",
-    "description": "GraphCast weight refresh every 20 steps, all@0.01, corrected seeding, 112 inits (2026-10-07). Talk/revision material, not in the submitted paper: 240 h spatial-mean SSR 3.20 -> 2.97."
+    "status": "paper",
+    "description": "GraphCast weight refresh every 20 steps, all@0.01, corrected seeding, 112 inits (2026-10-07). In the paper since revision 1 (Fig. refresh_frozen_vs_refresh_ssr): 240 h spatial-mean SSR 3.20 -> 2.97."
    }
   },
   {
@@ -7705,6 +8937,118 @@
     "key": "baselines/ifs_ens",
     "status": "paper",
     "description": "IFS-ENS reference: eval outputs only. Forecasts are read from the WB2-derived IFS-ENS zarr (/capstor/store/cscs/swissai/ab016/IFS/ifs_ens.zarr), 10 stratified members 0,5,...,45. ~20% whole-slab NaN gaps (msl ~30%)."
+   }
+  },
+  {
+   "key": "baselines/sfno_ar1_t12",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/sfno_ar1_t12",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "320 GB",
+   "catalog": {
+    "key": "baselines/sfno_ar1_t12",
+    "status": "paper",
+    "description": "Revision 1 AR(1) weight noise on the production group (SFNO modes10), decorrelation 12 steps (3 days), sigma budget-matched to the frozen production sigma at T=40 (appendix A). 16-init sweep subset, 10 members, 0-240 h. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/sfno_ar1_t4",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/sfno_ar1_t4",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "319 GB",
+   "catalog": {
+    "key": "baselines/sfno_ar1_t4",
+    "status": "paper",
+    "description": "Revision 1 AR(1) weight noise on the production group (SFNO modes10), decorrelation 4 steps (1 day), sigma budget-matched to the frozen production sigma at T=40 (appendix A). 16-init sweep subset, 10 members, 0-240 h. tools/submit_revision_runs.sh."
    }
   },
   {
@@ -7873,6 +9217,342 @@
     "key": "baselines/sfno_ic_only",
     "status": "paper",
     "description": "IC-only arm: IFS-ENS perturbed analyses as ICs, weight noise off. 112 production inits (days 2-8 of Jan/Apr/Jul/Oct 2023+2024, 00/12 UTC), 10 members, 0-360 h. Separates IC from weight spread (Tab. ic_decomp)."
+   }
+  },
+  {
+   "key": "baselines/sfno_ic_rc_a1",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/sfno_ic_rc_a1",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "321 GB",
+   "catalog": {
+    "key": "baselines/sfno_ic_rc_a1",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, SFNO (73ch small): IFS-ENS perturbation (member 5m+1 minus 50-member mean) re-centred on the ERA5 analysis, amplitude 1, no weight noise (IC_METHOD=eda_recentred). 16-init sweep subset (00 UTC day 3, 12 UTC day 6 of each production month block), 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/sfno_ic_rc_a2",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/sfno_ic_rc_a2",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "321 GB",
+   "catalog": {
+    "key": "baselines/sfno_ic_rc_a2",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, SFNO (73ch small): IFS-ENS perturbation (member 5m+1 minus 50-member mean) re-centred on the ERA5 analysis, amplitude 2, no weight noise (IC_METHOD=eda_recentred). 16-init sweep subset (00 UTC day 3, 12 UTC day 6 of each production month block), 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/sfno_ic_rc_a4",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/sfno_ic_rc_a4",
+   "forecast_zarrs": 112,
+   "n_inits": 112,
+   "init_range": [
+    "20230102_0000",
+    "20241008_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "2.3 TB",
+   "catalog": {
+    "key": "baselines/sfno_ic_rc_a4",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, SFNO (73ch small): IFS-ENS perturbation (member 5m+1 minus 50-member mean) re-centred on the ERA5 analysis, amplitude 4, no weight noise (IC_METHOD=eda_recentred). 16-init sweep subset (00 UTC day 3, 12 UTC day 6 of each production month block), 10 members, 0-240 h; selected amplitude (best 240 h CRPSS), so extended to all 112 production inits. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/sfno_ic_rfp_a1",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/sfno_ic_rfp_a1",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "321 GB",
+   "catalog": {
+    "key": "baselines/sfno_ic_rfp_a1",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, SFNO (73ch small): random-field perturbation (Magnusson et al. 2009), difference of two random 1990-2019 ERA5 states (+-30 days of the init date) scaled by beta=0.0829 (total-energy match, analysis/revision1/rfp_beta.json) and amplitude 1, no weight noise (IC_METHOD=rfp). 16-init sweep subset, 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/sfno_ic_rfp_a2",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/sfno_ic_rfp_a2",
+   "forecast_zarrs": 112,
+   "n_inits": 112,
+   "init_range": [
+    "20230102_0000",
+    "20241008_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "2.2 TB",
+   "catalog": {
+    "key": "baselines/sfno_ic_rfp_a2",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, SFNO (73ch small): random-field perturbation (Magnusson et al. 2009), difference of two random 1990-2019 ERA5 states (+-30 days of the init date) scaled by beta=0.0829 (total-energy match, analysis/revision1/rfp_beta.json) and amplitude 2, no weight noise (IC_METHOD=rfp). 16-init sweep subset, 10 members, 0-240 h; selected amplitude (best 240 h CRPSS), so extended to all 112 production inits. tools/submit_revision_runs.sh."
+   }
+  },
+  {
+   "key": "baselines/sfno_ic_rfp_a4",
+   "path": "/capstor/store/cscs/mch/s83/sadamov/ai-models-ensembles/baselines/sfno_ic_rfp_a4",
+   "forecast_zarrs": 16,
+   "n_inits": 16,
+   "init_range": [
+    "20230103_0000",
+    "20241006_1200"
+   ],
+   "schema": {
+    "variables": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind",
+     "2m_temperature",
+     "geopotential",
+     "mean_sea_level_pressure",
+     "specific_humidity",
+     "temperature",
+     "u_component_of_wind",
+     "v_component_of_wind"
+    ],
+    "dims": {
+     "ensemble": 10,
+     "init_time": 1,
+     "lead_time": 41,
+     "latitude": 721,
+     "longitude": 1440,
+     "level": 2
+    },
+    "lead_hours": [
+     0,
+     240,
+     6
+    ],
+    "levels": [
+     500,
+     850
+    ],
+    "grid": "721x1440 lat 90.00..-90.00",
+    "dtype": "float32",
+    "dim_order": [
+     "ensemble",
+     "init_time",
+     "lead_time",
+     "latitude",
+     "longitude"
+    ]
+   },
+   "products": [],
+   "size": "321 GB",
+   "catalog": {
+    "key": "baselines/sfno_ic_rfp_a4",
+    "status": "paper",
+    "description": "Revision 1 IC-only arm, SFNO (73ch small): random-field perturbation (Magnusson et al. 2009), difference of two random 1990-2019 ERA5 states (+-30 days of the init date) scaled by beta=0.0829 (total-energy match, analysis/revision1/rfp_beta.json) and amplitude 4, no weight noise (IC_METHOD=rfp). 16-init sweep subset, 10 members, 0-240 h; not selected, sweep subset only. tools/submit_revision_runs.sh."
    }
   },
   {
@@ -8713,6 +10393,16 @@
    }
   },
   {
+   "key": "analysis/revision1",
+   "files": 121,
+   "size": "482 MB",
+   "catalog": {
+    "key": "analysis/revision1",
+    "status": "paper",
+    "description": "Revision 1 analysis outputs: per-init scores (scores/ for 112-init arms, scores_sweep/ for the 16-init subset; tools/compute_per_init_scores.py), rfp_beta.json, member_bias_summary.csv, stability_summary.csv, ic_sweep_best_alpha.json."
+   }
+  },
+  {
    "key": "analysis/spread_error_all.csv",
    "files": 1,
    "size": "2 MB",
@@ -8744,7 +10434,7 @@
   },
   {
    "key": "analysis/table_metrics_fixedscale",
-   "files": 45,
+   "files": 194,
    "size": "0 MB",
    "catalog": {
     "key": "analysis/table_metrics_fixedscale",
@@ -8833,6 +10523,16 @@
    }
   },
   {
+   "key": "e2s_cache_backup/graphcast",
+   "files": 6,
+   "size": "1 GB",
+   "catalog": {
+    "key": "e2s_cache_backup/graphcast",
+    "status": "cache",
+    "description": "GraphCast operational package from gs://dm_graphcast (weights, normalisation stats, static fields), copied 2026-11-02 so the handover demo needs no download."
+   }
+  },
+  {
    "key": "e2s_cache_backup/ifs-opendata",
    "files": 4,
    "size": "2 MB",
@@ -8860,7 +10560,7 @@
   },
   {
    "key": "baseline_logs",
-   "files": 2067
+   "files": 4294
   },
   {
    "key": "baseline_eval_logs",
@@ -8868,7 +10568,7 @@
   },
   {
    "key": "logs",
-   "files": 76
+   "files": 77
   },
   {
    "key": "model_test_logs",

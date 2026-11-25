@@ -148,6 +148,9 @@ Production-grid experiments (`baselines/`) are named `<backbone>_<recipe>[_varia
 | `_ic_only` | IFS-ENS perturbed ICs, weight noise off |
 | `_p6c` / `_p6c_reseed` | weight noise redrawn every 20 steps (Phase 6c); `_reseed` = after the 2026-07-10 seeding fix (use these) |
 | `aurora_enc_s044`, `graphcast_m2g`, `graphcast_g2m`, `sfno_enc_s054`, `sfno_enc_s035`, `aifs_all_s010` | runner-up ablation cells rerun on the production grid (rival validation) |
+| `_ic_rc_a<A>` | revision 1: IFS-ENS perturbation re-centred on ERA5 (member minus 50-member mean), amplitude A, weight noise off |
+| `_ic_rfp_a<A>` | revision 1: random-field IC perturbation (difference of two random 1990-2019 ERA5 states, scaled by beta=0.0829 and A), weight noise off |
+| `_ar1_t<TAU>` | revision 1: AR(1) weight noise on the production group, decorrelation TAU steps, sigma budget-matched at 240 h |
 | `_SMOKE` | short smoke tests, ignore |
 
 Ablation run tags encode the configuration:

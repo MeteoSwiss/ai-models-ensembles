@@ -122,15 +122,36 @@ detection rate is 71% (a 14% figure seen in some notes was a double member-filte
 - Release used for the paper: tag `v1.0.0` (= `69e3f9f`). Later commits only add post-submission material
   (talk figures, diagnostics, this handover).
 
+## Revision 1 experiments (release v1.1.0)
+
+- Inference: `tools/submit_revision_runs.sh <sfno|aurora|aifs|graphcast> <arm> [sweep|full]`, one job per
+  init, on `normal` or `preemptable`, whichever `sbatch --test-only` expects to start first (`PARTITION=auto`;
+  the normal partition's QOS caps all users together, preemptable has no cap; preemptable jobs get
+  `--requeue`).
+- IC arms, weight noise off (`IC_METHOD` env, `ai_models_ensembles/e2s_data.py`):
+  `eda_recentred` adds `IC_AMPLITUDE * (IFS-ENS member 5m+1 - 50-member mean)` to the ERA5 analysis at both
+  input times; `rfp` adds `IC_AMPLITUDE * IC_RFP_BETA * (X(t_a) - X(t_b))`, two random 00/06/12/18 UTC ERA5
+  states from different years of 1990-2019 within +-30 days of the init date (WB2 archive), seeded by
+  (member, init). `IC_RFP_BETA=0.0829` matches the dry total energy of the re-centred IFS-ENS
+  perturbations (`tools/calibrate_rfp_amplitude.py`, `analysis/revision1/rfp_beta.json`).
+- Sweep: amplitudes 1, 2, 4 on the 16-init subset (00 UTC day 3 and 12 UTC day 6 of each month block,
+  240 h); the best amplitude per method and backbone by 240 h CRPSS is rerun on all 112 inits.
+- AR(1) weight noise (`<MODEL>_FRESH_AR1_TAU`, refresh hooks): tau = 4 and 12 steps, sigma =
+  sigma_frozen * T / sqrt(V_T(phi)) with T = 40, on the 16-init subset, SFNO/Aurora/AIFS.
+- Scores: `tools/compute_per_init_scores.py` (fair CRPS, ensemble-mean MSE, variance, per-member global
+  means, kinetic energy, non-finite counts; reproduces the published per-init CRPS exactly) ->
+  `analysis/revision1/scores{,_sweep}/`. Figures/tables: `plot_spread_rmse_vs_lead.py`,
+  `member_bias_and_stability.py`, `ic_sweep_table.py`, `ar1_refresh_table.py`, `plot_ic_vs_weight.py`,
+  `ic_vs_weight_bootstrap.py` (block-bootstrap CIs of the quoted gaps; helpers in `revision_scores.py`). Headline figure without persistence: `plot_headline_crpss_vs_lead_8way.py`
+  (`--with-persistence` restores the old curve).
+
 ## Known open issues (for the revision)
 
-- The related-work sentence on Whitaker et al. mischaracterises their noisy-subnetwork ensembles (they are
-  post-hoc and retraining-free too, but additive, on a sparse subset, members selected on validation data).
-- "Architecture excludes the weight-space refresh" for GraphCast is overstated: a refresh-every-20 GraphCast
-  run exists (`baselines/graphcast_p6c_reseed`, 240 h spatial-mean SSR 3.20 -> 2.97, same "barely moves" result).
-- Raster DPI of `milton_F3` (~261) and `milton_F4` (~279) is below the AMS 300 dpi bar.
-- The submitted Milton F9 draws IFS-ENS from 2 of its 10 members (it predates the 2026-09-02 member-filter
-  fix); the corrected figure is in `figures/`, the caption and text numbers are unaffected.
+- Fixed in revision 1: the Whitaker et al. related-work sentence; the overstated "architecture
+  excludes the weight-space refresh" claim (the GraphCast all-weights refresh, 3.20 -> 2.97, is now in the
+  paper figure); the stale Milton F9 (IFS-ENS from 2 of 10 members); F3/F4/F8 now saved at 300 dpi; the
+  Paper II items of the thesis `UPSTREAM_ISSUES.md` (rival-band wording, SFNO refresh SIGK on the fixed scale
+  2.2 -> -12.4, citation wording, acronym table, WeatherBench~2 spelling).
 - No cited source for sigma = 0.01-0.03; it is empirical (span of the Phase 1 winners).
 - Code-level: `evaluate_ablation.sh` has no guard against evaluating with fewer than 4 inits present;
   `e2s_data.py` `MergedDataSource` silently falls back to CDS on `KeyError`.

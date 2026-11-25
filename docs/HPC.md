@@ -20,8 +20,11 @@ Clariden. This page collects what you need to run it again and the failure modes
   Any other Slurm account works too (`AIENS_ACCOUNT=<account>`).
 - The submitters pass `--account="${AIENS_ACCOUNT:-ab016}"`; scripts that carry `#SBATCH --account=ab016`
   are overridden on the command line: `sbatch -A <account> tools/submit_x.sh`.
-- Partitions: `normal` (12 h max, the default for everything), `debug` (1.5 h, one job per user), `xfer`
-  (data movement, no GPU, 24 h; used for rsync/ACL jobs). Per-node maximum: `--time=12:00:00 --mem=800G`.
+- Partitions: `normal` (12 h max, the default for everything; its QOS caps all users together, pending jobs
+  then show `QOSGrpNodeLimit`), `preemptable` (24 h, same priority, no node cap, jobs can be stopped by
+  `highprio` and are requeued only with `--requeue`), `debug` (1.5 h, one job per user; testing only, CSCS
+  forbids production workloads there and monitors it), `xfer` (data movement, no GPU, 24 h; used for
+  rsync/ACL jobs). See https://docs.cscs.ch/clusters/clariden/. Per-node maximum: `--time=12:00:00 --mem=800G`.
 - Node: 4 x GH200 (aarch64, SM 9.0). Inference jobs use one node with 4 GPU workers; GraphCast (JAX) runs
   members sequentially on one GPU.
 - Login nodes: no builds, no installs, no zarr-heavy analysis (processes get killed). Use a CPU sbatch.

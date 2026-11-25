@@ -87,7 +87,7 @@ configuration at every lead" still holds.
 | Output | Command | Off-HPC |
 |---|---|---|
 | `talk/headline_crpss_vs_lead_8way_aifs_det.{pdf,png}` | `python tools/plot_headline_crpss_vs_lead_8way.py --with-aifs-det` | yes, verified |
-| refresh SSR with GraphCast (talk) | `python tools/plot_refresh_ssr.py --with-graphcast --out <path>` | yes |
+| refresh SSR without GraphCast (submitted version) | `python tools/plot_refresh_ssr.py --without-graphcast --out <path>` | yes |
 | `slides/milton_z500_plume_box_{mean,median}[_nolegend].{pdf,png}` | `python tools/milton/plot_z500_plume.py` | yes, verified (uses the cached netCDFs) |
 | `ens_anom/point_members_zurich_*`, `point_member_qq_zurich_*` | `python tools/plot_point_ensemble.py --members-only` (`--case` for the m50 pair) | yes, verified |
 | `ens_anom/point_grid_values_240h`, `point_grid_opposite_values_240h` | `python tools/plot_point_ensemble.py` | yes (it then stops at the band grid, which needs 4 GB of NPZ) |
