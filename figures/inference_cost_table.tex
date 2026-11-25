@@ -31,7 +31,7 @@
            loaded-checkpoint totals from our state-dict dumps (no total is
            stated in the source papers); Atlas's 4.2\,B is the sum of its
            2.4\,B stochastic-interpolant predictive network and 1.8\,B
-           decoder diffusion transformer (Kossaifi et al. 2026, arXiv:2601.18111, Sec.~3.1; the public model card lists 2.5\,B for the predictive network).}
+           decoder diffusion transformer (\citealp[section~3.1]{Kossaifi2026atlas}; the public model card lists 2.5\,B for the predictive network).}
   \label{tab:inference-cost}
   \begin{tabular}{@{}l l r r r r r r r@{}}
     \toprule
@@ -52,6 +52,7 @@
     & aurora\_encoder   & 1.3 B  & 5.2  & 90            & 0.06  & 23.0 & 66.2  & 110.4 \\
     & graphcast\_all  & 37 M   & 0.15 & 125           & 0.09  & 28.7 & 82.7  & 137.8 \\
     & aifs\_perturbed$^{\star\star}$ & 255 M & 1.0 & 75 & 0.05 & 18.3 & 52.7 & 87.8 \\
+    & ablation sweep$^{\P}$ & - & - & - & - & 110 & 317 & 528 \\
     \hline
 
     \multicolumn{9}{@{}l}{\textbf{Trained probabilistic}} \\
@@ -61,7 +62,7 @@
     \hline
 
     \multicolumn{9}{@{}l}{\textbf{Classical reference} (off-site)} \\
-    & IFS-ENS          & -    & -   & \multicolumn{5}{l}{WeatherBench-2 download only; no CSCS compute} \\
+    & IFS-ENS          & -    & -   & \multicolumn{5}{l}{WeatherBench~2 download only; no CSCS compute} \\
 
     \bottomrule
   \end{tabular}
@@ -91,12 +92,20 @@
   ($112 \times$ CS\,h); its multi-step SDE sampler dominates wall-clock, so
   data-fetch and model-load overhead is negligible.
 
+  $^{\P}$\,\textbf{Ablation sweep}: every configuration of
+  Table~\ref{tab:ablation} for the four backbones (each 4 initialisations
+  $\times$ 10 members, 240\,h), including the refresh-cadence sweep;
+  sacct-measured node-hours of the completed inference jobs, the one-off cost of
+  selecting the four production baselines. Failed and restarted jobs added a
+  further 76 node-hours, and scoring every configuration with the full metric
+  set of Table~\ref{tab:metrics-summary} about 400 node-hours.
+
   $^{\star\star}$\,\textbf{aifs\_perturbed} is the deterministic AIFS
   (\texttt{aifs-single-mse-1.1}; Phase 2 decoder perturbation
   $\sigma=0.028$, weights perturbed not retrained); the 255\,M count is from
   our checkpoint audit (not stated in the source paper). It shares the AIFS
   encoder-processor-decoder graph-transformer backbone with the trained
-  AIFS-ENS (229\,M; AIFS-CRPS is built on the earlier AIFS v0.2.1, so the
+  AIFS-ENS (229\,M; AIFS-ENS is built on the earlier AIFS v0.2.1, so the
   v1.1 deterministic checkpoint we perturb is slightly larger), so the two
   run the same forward graph at the same per-member cost - a matched
   SPW-versus-trained pair on one architecture.

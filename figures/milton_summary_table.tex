@@ -31,14 +31,14 @@
 % significant figures (71% / 316.5 / 172.7 / +36.55 / 251.6).
 %
 % Known and unrepaired here: ~20% of (variable, init, lead) chunks in the
-% WeatherBench-2 IFS-ENS archive hold a globally NaN field, independently per
+% WeatherBench~2 IFS-ENS archive hold a globally NaN field, independently per
 % variable, leaving only 41% of leads with all six tracked fields present (vs
 % ~100% for the ML baselines). Repairing that by linear interpolation along
 % lead_time raises IFS-ENS to 80% detection / 326 km / +33.6 hPa and leaves the
 % ranking unchanged; the unrepaired 71% is reported here as the conservative
-% choice. See .claude/logbook/2026-09-02_milton_ifsens_detection_double_filter_bug.md.
+% choice. Details: project logbook entry of 2026-09-02 (IFS-ENS detection double member filter).
 
-\begin{table}[t]
+\begin{table}[!htbp]
   \centering
   \small
   \setlength{\tabcolsep}{6pt}
@@ -53,8 +53,8 @@
            discriminator (see text). Sorted by detection rate descending
            within each role group. All baselines, including IFS-ENS,
            evaluate on the same stratified 10-member ensemble (140 cells
-           per baseline); the tracker bridges the WeatherBench-2 IFS-ENS
-           archive gaps (sec.~\ref{sec:methods-metrics}) with an 18\,h
+           per baseline); the tracker bridges the WeatherBench~2 IFS-ENS
+           archive gaps (section~\ref{sec:methods-metrics}) with an 18\,h
            maximum-gap setting, chosen to match the longest contiguous
            archive gap; a tighter limit would break IFS-ENS tracks at
            those gaps (an archive artefact, not forecast skill), while
@@ -88,13 +88,13 @@
     & Atlas         & \textbf{89} & 281 & 159 & $+42.4$ & 283 \\
     & FCN3          & 87 & 438 & 225 & $+44.2$ & 435 \\
     & AIFS-ENS      & 86 & 300 & 163 & $+39.2$ & 300 \\
-    \hline
+    \midrule
     \multicolumn{7}{@{}l}{\textbf{IC-augmented SPW (perturbed-IC + weight, this work)}} \\
     & sfno\_modes10\_ic    & 76 & 306 & 161 & $+41.7$ & 254 \\
     & graphcast\_all\_ic   & 73 & 258 & 157 & $+40.0$ & 250 \\
     & aifs\_perturbed\_ic  & 67 & 262 & 133 & $+40.3$ & 245 \\
     & aurora\_encoder\_ic  & 66 & \textbf{218} & \textbf{124} & $+38.6$ & \textbf{191} \\
-    \hline
+    \midrule
     \multicolumn{7}{@{}l}{\textbf{Classical reference}} \\
     & IFS-ENS          & 71 & 317 & 173 & $+36.6$ & 252 \\
     \bottomrule

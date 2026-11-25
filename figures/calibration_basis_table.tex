@@ -52,7 +52,7 @@
   \renewcommand{\arraystretch}{1.15}
   \caption{Multi-metric, multi-lead calibration basis for the per-model
            production-baseline picks (\winner\ rows in
-           Tab.~\ref{tab:ablation}).
+           Table~\ref{tab:ablation}).
            Each cell: 4 mid-season inits $\times$ 10 members at lead times
            120 and 240\,h; 7-variable mean (3D variables averaged over
            $p \in \{500, 850\}$ hPa first; LSD over the five 3D variables only). The last six columns are the
@@ -61,7 +61,7 @@
            appendix~\ref{sec:results-multivar}); SIGK is on its native
            (unbounded) scale, lower is better and comparable only within this
            table, not against the production-grid SIGK of
-           Tab.~\ref{tab:production-metrics} (different init count and pixel
+           Table~\ref{tab:production-metrics} (different init count and pixel
            sample).
            The temporal-path SIGK optimum often
            falls on an all-weight or full-tensor-group phase rather than the
@@ -69,9 +69,9 @@
            over-coherence of the frozen coarse-scale perturbation.
            \textbf{Bold}: within-model column optimum (argmax for CRPSS,
            SSIM, FSS\,95\%; value closest to 1 for SSR$^{\mathrm{pix}}$; argmin for LSD, $W_1$,
-           ES, VS and SIGK; decided before rounding). The selection rule (sec.~\ref{sec:methods-phases})
-           is CRPSS@240\,h primary; a rival within $\pm$0.02 displaces the
-           winner only by improving the full metric bundle, which none did.}
+           ES, VS and SIGK; decided before rounding). The selection rule (section~\sssref{sec:methods-framework}{sec:methods-phases})
+           is CRPSS at 240\,h first; a runner-up within $\pm$0.02 replaces the
+           winner only if it is also better on the other metrics, which none was.}
   \label{tab:calibration}
   \begin{tabular}{@{}l l rr rr rr rr rr rr rr rr rr@{}}
     \toprule

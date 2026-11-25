@@ -3,13 +3,13 @@
   \centering \small
   \setlength{\tabcolsep}{5pt}
   \renewcommand{\arraystretch}{1.15}
-  \caption{Out-of-sample validation of the runner-up configurations. Each production baseline is scored against the ablation cells that fell within the $\pm0.02$ CRPSS band of it, on the independent 112-init grid and on the initialisations the pair has in common. $\Delta$ is rival minus winner, so a positive value would mean the ablation picked the weaker cell. The selection criterion is CRPSS at 240\,h (sec.~\ref{sec:methods-phases}).}
+  \caption{Production-grid check of the runner-up configurations. Each production baseline is scored against the runner-up configurations of its ablation, on the 112-init production grid and on the initialisations the pair has in common. The production grid played no part in selecting the winners, but this comparison is made on it, so it is not an independent test of the runner-ups. $\Delta$ is runner-up minus winner, so a positive value would mean the ablation picked the weaker configuration. The selection criterion is CRPSS at 240\,h (section~\sssref{sec:methods-framework}{sec:methods-phases}).}
   \label{tab:rival-validation}
   \begin{tabular}{@{}l l r rr rr@{}}
     \toprule
     & & & \multicolumn{2}{c}{\textbf{120\,h}} & \multicolumn{2}{c}{\textbf{240\,h}} \\
     \cmidrule(lr){4-5} \cmidrule(lr){6-7}
-    \textbf{Winner} & \textbf{Rival} & \textbf{$n$} & \textbf{winner} & \textbf{$\Delta$} & \textbf{winner} & \textbf{$\Delta$} \\
+    \textbf{Winner} & \textbf{Runner-up} & \textbf{$n$} & \textbf{winner} & \textbf{$\Delta$} & \textbf{winner} & \textbf{$\Delta$} \\
     \midrule
     aurora\_encoder & aurora enc $\sigma$=0.044 & 112 & 0.471 & +0.0048 & 0.134 & -0.0152 \\
     \addlinespace
