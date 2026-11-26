@@ -60,11 +60,11 @@ out.append(r"  \renewcommand{\arraystretch}{1.15}")
 out.append(
     r"  \caption{Attribution of ensemble variance to the weight and "
     r"initial-condition perturbations, on the " + str(N) + r" production "
-    r"initialisations present in all three arms of every backbone. Each entry "
+    r"initialisations present in all three configurations of every backbone. Each entry "
     r"is the mean over the twelve (variable, level) channels of the cos-lat "
     r"weighted variance, so the additivity ratio is exact rather than biased by "
     r"averaging standard deviations. Rows: the share of the combined weight+IC "
-    r"variance that each arm reaches alone, and the ratio "
+    r"variance that each configuration reaches alone, and the ratio "
     r"$\sigma^2_\text{wt+ic} / (\sigma^2_\text{wt} + \sigma^2_\text{ic})$, "
     r"which equals 1 when the two sources are independent and falls below 1 as "
     r"both saturate toward the climatological variance.}"

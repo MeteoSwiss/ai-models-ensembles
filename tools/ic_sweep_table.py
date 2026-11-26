@@ -33,7 +33,7 @@ BACKBONES = {
 }
 AMPS = (1, 2, 4)
 COMMON_CAPTION = (
-    r" IC-only arms carry no weight noise; $\alpha$ multiplies the re-centred IFS-ENS"
+    r" IC-only ensembles carry no weight noise; $\alpha$ multiplies the re-centred IFS-ENS"
     r" perturbation or the scaled random-field perturbation"
     r" (section~\sssref{sec:methods-framework}{sec:methods-ic-aug}). CRPSS is the"
     r" variable mean over the seven paper variables; spread/RMSE is the mean over the"
@@ -65,7 +65,7 @@ GRIDS = {
         best="ic_sweep16_best_alpha.json",
         caption=r"Robustness check of Table~\ref{tab:ic-sweep}: the same amplitude sweep on 16"
         r" initialisations of the production grid (00\,UTC on day 3 and 12\,UTC on day 6 of"
-        r" each month block), with the unchanged IFS-ENS IC-only and the weight+IC arms on"
+        r" each month block), with the unchanged IFS-ENS IC-only and the weight+IC ensembles on"
         r" the same initialisations, 10 members each." + COMMON_CAPTION,
     ),
 }
@@ -143,7 +143,7 @@ def main() -> None:
         r"    \toprule",
         r"    & & \multicolumn{4}{c}{\textbf{CRPSS}} & \multicolumn{2}{c}{\textbf{spread/RMSE}} \\",
         r"    \cmidrule(lr){3-6} \cmidrule(lr){7-8}",
-        r"    & \textbf{Arm} & 6\,h & 24\,h & 120\,h & 240\,h & 24\,h & 240\,h \\",
+        r"    & \textbf{Configuration} & 6\,h & 24\,h & 120\,h & 240\,h & 24\,h & 240\,h \\",
         r"    \midrule",
         *["    " + ln for ln in lines],
         r"    \bottomrule",
