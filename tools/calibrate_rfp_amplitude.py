@@ -69,6 +69,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--inits", nargs="+", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--tr", type=float, default=TR, help="reference temperature (K)")
+    ap.add_argument("--pr", type=float, default=PR, help="reference pressure (Pa)")
+    ap.add_argument(
+        "--ln-ps",
+        action="store_true",
+        help="ECMWF form R_d T_r p_r <(ln p_s)'^2>, (ln p_s)' ~ p_s'/mean p_s, instead of (p_s'/p_r)^2",
+    )
     args = ap.parse_args()
 
     ic = xr.open_zarr(IC_ZARR)
@@ -101,11 +108,15 @@ def main() -> int:
                 te_e += dp[lv] * ms_e
                 te_r += dp[lv] * ms_r
             elif var == "temperature":
-                te_e += dp[lv] * (CP / TR) * ms_e
-                te_r += dp[lv] * (CP / TR) * ms_r
+                te_e += dp[lv] * (CP / args.tr) * ms_e
+                te_r += dp[lv] * (CP / args.tr) * ms_r
+            elif var == "surface_pressure" and args.ln_ps:
+                psbar = ens.mean(axis=0)
+                te_e += RD * args.tr * args.pr * np.array([wmean((x / psbar) ** 2, w) for x in e])
+                te_r += RD * args.tr * args.pr * np.array([wmean((x / psbar) ** 2, w) for x in r])
             elif var == "surface_pressure":
-                te_e += RD * TR * PR * ms_e / PR**2
-                te_r += RD * TR * PR * ms_r / PR**2
+                te_e += RD * args.tr * args.pr * ms_e / args.pr**2
+                te_r += RD * args.tr * args.pr * ms_r / args.pr**2
         te_eda.append(float(te_e.mean()))
         te_rfp.append(float(te_r.mean()))
         print(

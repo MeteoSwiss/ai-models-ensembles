@@ -247,6 +247,7 @@ configuration of any run.
 | WB2 ERA5 1990-2019 (anonymous HTTPS to the WB2 bucket) | climatology for CRPSS and the fixed ES/VS/SIGK scale | public; results cached in `tools/data/*1990_2019*.json` |
 | IFS-ENS (WB2 archive, `ifs_ens.zarr`) | reference forecast; ~20% whole (init, lead) slabs are NaN in every variable (msl ~30%) | group `ab016` |
 | IFS-ENS perturbed analyses (`ifs_analysis_perturbed_ic.zarr`) | Phase 5 per-member ICs | group `ab016` |
+| IFS-ENS perturbed analyses of the 4 ablation inits (`$STORE/inputs/ifs_analysis_perturbed_ic_ablation.zarr`, 77 GB) | revision-1 IC arms on the ablation grid: 50 members, 2023-05-15, 2023-08-15, 2024-02-15, 2024-11-15 at 00 UTC and 18 UTC the day before, 13 levels (all archived in MARS for these dates, no level fill), CF names as the production store; `tools/fetch_ic_ablation_dates.py` | `$STORE` |
 | IBTrACS (NHC best track, fetched by `huracanpy`) | Milton verification | public; cached in `analysis/milton_case_study/milton_2024_ibtracs.nc` |
 | Model checkpoints | see [ENVIRONMENT.md](ENVIRONMENT.md#model-checkpoints) | public (Hugging Face, NGC, GCS) |
 

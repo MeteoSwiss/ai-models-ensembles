@@ -124,8 +124,8 @@ detection rate is 71% (a 14% figure seen in some notes was a double member-filte
 
 ## Revision 1 experiments (release v1.1.0)
 
-- Inference: `tools/submit_revision_runs.sh <sfno|aurora|aifs|graphcast> <arm> [sweep|full]`, one job per
-  init, on `normal` or `preemptable`, whichever `sbatch --test-only` expects to start first (`PARTITION=auto`;
+- Inference: `tools/submit_revision_runs.sh <sfno|aurora|aifs|graphcast> <arm> [ablation|sweep|full]`, one job
+  per init (`ONLY_INIT=<YYYYMMDD_HHMM>` for one), arms `ic_only`, `ic_rc_a<A>`, `ic_rfp_a<A>`, `ar1_t<TAU>`, on `normal` or `preemptable`, whichever `sbatch --test-only` expects to start first (`PARTITION=auto`;
   the normal partition's QOS caps all users together, preemptable has no cap; preemptable jobs get
   `--requeue`).
 - IC arms, weight noise off (`IC_METHOD` env, `ai_models_ensembles/e2s_data.py`):
@@ -133,14 +133,25 @@ detection rate is 71% (a 14% figure seen in some notes was a double member-filte
   input times; `rfp` adds `IC_AMPLITUDE * IC_RFP_BETA * (X(t_a) - X(t_b))`, two random 00/06/12/18 UTC ERA5
   states from different years of 1990-2019 within +-30 days of the init date (WB2 archive), seeded by
   (member, init). `IC_RFP_BETA=0.0829` matches the dry total energy of the re-centred IFS-ENS
-  perturbations (`tools/calibrate_rfp_amplitude.py`, `analysis/revision1/rfp_beta.json`).
-- Sweep: amplitudes 1, 2, 4 on the 16-init subset (00 UTC day 3 and 12 UTC day 6 of each month block,
-  240 h); the best amplitude per method and backbone by 240 h CRPSS is rerun on all 112 inits.
+  perturbations (`tools/calibrate_rfp_amplitude.py`, `analysis/revision1/rfp_beta.json`; T_r = 270 K,
+  surface term (p_s'/p_r)^2 with p_r = 1000 hPa). The paper (appendix A) states the norm with the constants
+  of Magnusson et al. (2009), T_r = 300 K, p_r = 800 hPa and the (ln p_s)' term (`--tr 300 --pr 80000
+  --ln-ps`): beta = 0.0830 (`rfp_beta_tr300_pr800_lnps.json`), the same 0.083 to the precision quoted.
 - AR(1) weight noise (`<MODEL>_FRESH_AR1_TAU`, refresh hooks): tau = 4 and 12 steps, sigma =
-  sigma_frozen * T / sqrt(V_T(phi)) with T = 40, on the 16-init subset, SFNO/Aurora/AIFS.
+  sigma_frozen * T / sqrt(V_T(phi)) with T = 40, SFNO/Aurora/AIFS.
+- Selection, as for sigma: amplitudes 1, 2, 4 (re-centred, random field), tau 4 and 12 and the unchanged
+  IFS-ENS IC-only arm on the 4 ablation inits (`ablation` mode, 240 h); `tools/select_on_ablation_grid.py`
+  picks the best 240 h CRPSS per method and backbone -> `analysis/revision1/ablation_best.json`: re-centred
+  amplitude 2, random-field amplitude 1, tau 12 for every backbone. The selected settings run on all 112
+  inits (`full`). IFS-ENS ICs of the ablation dates: `inputs/ifs_analysis_perturbed_ic_ablation.zarr`
+  (`tools/fetch_ic_ablation_dates.py`, MARS; `docs/DATA.md`). AIFS reads its ERA5 ICs from CDS: the first
+  AIFS run of an uncached date needs `TIME_OVERRIDE=04:00:00` to fill the cache.
+- Not in the paper: an earlier sweep of the same arms on 16 production inits (00 UTC day 3 and 12 UTC day 6
+  of each month block; `sweep` mode, `analysis/revision1/scores_sweep/`, `ic_sweep_table.py --grid sweep`).
+  Its runs share the `baselines/<arm>/` directories with the ablation and production inits.
 - Scores: `tools/compute_per_init_scores.py` (fair CRPS, ensemble-mean MSE, variance, per-member global
   means, kinetic energy, non-finite counts; reproduces the published per-init CRPS exactly) ->
-  `analysis/revision1/scores{,_sweep}/`. Figures/tables: `plot_spread_rmse_vs_lead.py`,
+  `analysis/revision1/scores{,_ablation,_sweep}/` (`--inits all|ablation|sweep`). Figures/tables: `plot_spread_rmse_vs_lead.py`,
   `member_bias_and_stability.py`, `ic_sweep_table.py`, `ar1_refresh_table.py`, `plot_ic_vs_weight.py`,
   `ic_vs_weight_bootstrap.py` (block-bootstrap CIs of the quoted gaps; helpers in `revision_scores.py`). Headline figure without persistence: `plot_headline_crpss_vs_lead_8way.py`
   (`--with-persistence` restores the old curve).

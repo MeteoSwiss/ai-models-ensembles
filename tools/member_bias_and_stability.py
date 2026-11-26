@@ -12,7 +12,7 @@ means written by tools/compute_per_init_scores.py (mem_<baseline>.csv):
              that are fixed models with their own drift.
 
 Stability: non-finite counts and max |value| (ens_<baseline>.csv), and the
-global-mean mean sea-level pressure (a dry-mass proxy) and 500/850 hPa kinetic
+global-mean mean sea-level pressure (a coarse check on mass drift) and 500/850 hPa kinetic
 energy of every member relative to ERA5 out to the last lead time.
 
 Outputs: figures/member_bias.pdf, $STORE/analysis/revision1/member_bias_summary.csv,
@@ -202,7 +202,7 @@ def write_stability_table(st: pd.DataFrame) -> None:
         r"  \caption{Stability of every ensemble member over the 360\,h rollout on the"
         r" 112-init production grid. Non-finite: count of NaN or infinite values in all"
         r" scored fields of all members (IFS-ENS: archive gaps, not counted). Global-mean"
-        r" mean sea-level pressure, a proxy for the dry mass, as the 95th percentile over"
+        r" mean sea-level pressure, a coarse check on mass drift, as the 95th percentile over"
         r" members and initialisations of its absolute deviation from ERA5. Kinetic energy:"
         r" ratio of the global-mean $\tfrac12(u^2+v^2)$ of each member to ERA5 at 500 and"
         r" 850\,hPa, median and 5th--95th percentile range at 360\,h.}",

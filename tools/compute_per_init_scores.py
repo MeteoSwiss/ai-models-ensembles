@@ -17,7 +17,7 @@ The ERA5 truth for one valid time is read once and shared by all baselines.
 
 Usage (CPU sbatch):
   python tools/compute_per_init_scores.py --baselines aifs_perturbed aifsens ... \
-      --leads 6 12 24 ... --inits all|sweep --out-dir $STORE/analysis/revision1/scores
+      --leads 6 12 24 ... --inits all|sweep|ablation --out-dir $STORE/analysis/revision1/scores
 """
 
 from __future__ import annotations
@@ -49,6 +49,20 @@ IFS_ENS_MEMBERS = list(range(0, 50, 5))
 SWEEP_INITS = [
     datetime(y, m, d, h) for y in (2023, 2024) for m in (1, 4, 7, 10) for d, h in ((3, 0), (6, 12))
 ]
+# The 4 initialisations of the weight-noise ablation (its selection grid); the production picks were run
+# there by the ablation itself, so at these inits they are read from the ablation tree.
+ABLATION_INITS = [
+    datetime(2023, 5, 15),
+    datetime(2023, 8, 15),
+    datetime(2024, 2, 15),
+    datetime(2024, 11, 15),
+]
+ABLATION_PICKS = {
+    "aurora_encoder": "phase2b/aurora/{d}/mag_0.025_layer_encoder",
+    "graphcast_all": "phase1/graphcast_operational/{d}/mag_0.01_layer_all",
+    "sfno_modes10": "phase3/sfno/{d}/mag_0.25_modes10",
+    "aifs_perturbed": "phase2/aifs/{d}/mag_0.027500_layer_decoder",
+}
 
 
 def baseline_path(name: str) -> str:
@@ -63,13 +77,25 @@ def open_forecast(name: str, init: datetime, consolidated: xr.Dataset | None):
             return None
         return fc.isel(ensemble=IFS_ENS_MEMBERS)
     zp = Path(baseline_path(name)) / f"{init:%Y%m%d_%H%M}" / "forecast.zarr"
+    if name in ABLATION_PICKS and init in ABLATION_INITS:
+        zp = (
+            Path(STORE)
+            / "ablation"
+            / ABLATION_PICKS[name].format(d=f"{init:%Y%m%d}")
+            / "forecast.zarr"
+        )
     if not zp.is_dir():
         return None
-    try:
-        return xr.open_zarr(zp, consolidated=True, chunks={})
-    except Exception as e:  # noqa: BLE001
-        print(f"  SKIP {name} {init:%Y%m%d_%H%M}: open failed {e}", flush=True)
-        return None
+    for consolidated in (
+        True,
+        False,
+    ):  # one ablation store was written without consolidated metadata
+        try:
+            return xr.open_zarr(zp, consolidated=consolidated, chunks={})
+        except Exception as e:  # noqa: BLE001
+            err = e
+    print(f"  SKIP {name} {init:%Y%m%d_%H%M}: open failed {err}", flush=True)
+    return None
 
 
 def load_truth(valid: datetime) -> dict:
@@ -180,13 +206,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--baselines", nargs="+", required=True)
     ap.add_argument("--leads", nargs="+", type=int, required=True)
-    ap.add_argument("--inits", default="all", choices=["all", "sweep"])
+    ap.add_argument("--inits", default="all", choices=["all", "sweep", "ablation"])
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--limit-inits", type=int, default=None)
     args = ap.parse_args()
 
-    inits = INIT_DATES if args.inits == "all" else SWEEP_INITS
+    inits = {"all": INIT_DATES, "sweep": SWEEP_INITS, "ablation": ABLATION_INITS}[args.inits]
     if args.limit_inits:
         inits = inits[: args.limit_inits]
     out_dir = Path(args.out_dir)

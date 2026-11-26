@@ -124,7 +124,7 @@ REMOTE_ROWS = [
     ),
 ]
 
-OTHER_ROOTS = ["analysis", "diagnostics", "e2s_cache_backup", "earth2studio_cache"]
+OTHER_ROOTS = ["analysis", "diagnostics", "e2s_cache_backup", "earth2studio_cache", "inputs"]
 LOG_ROOTS = ["ablation_logs", "baseline_logs", "baseline_eval_logs", "logs", "model_test_logs"]
 
 

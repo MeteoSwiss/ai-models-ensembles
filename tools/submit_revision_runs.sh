@@ -5,6 +5,7 @@
 # runs in tools/submit_p6c_reseed.sh).
 #
 # Arms (weight noise off unless stated):
+#   ic_only      IFS-ENS perturbed analyses used unchanged (ablation grid; production runs exist).
 #   ic_rc_a<A>   IFS-ENS perturbation re-centred on the ERA5 analysis
 #                (pf_m - mean_50), scaled by amplitude A.
 #   ic_rfp_a<A>  random-field perturbation (Magnusson et al. 2009): A * beta *
@@ -17,19 +18,22 @@
 # Writes $STORE/baselines/<model>_<arm>/<init_tag>/forecast.zarr, 10 members,
 # 240 h, seed 42, the production output variables/levels.
 #
-# Usage: bash tools/submit_revision_runs.sh <sfno|aurora|aifs|graphcast> <arm> [sweep|full]
-#   sweep (default) = the 16-init subset (00 UTC day 3 and 12 UTC day 6 of each
-#   production month block); full = all 112 production inits.
+# Usage: bash tools/submit_revision_runs.sh <sfno|aurora|aifs|graphcast> <arm> [ablation|sweep|full]
+#   ablation (default) = the 4 ablation inits (00 UTC on 2023-05-15, 2023-08-15, 2024-02-15, 2024-11-15; the
+#   selection grid of the weight-noise ablation, IC from inputs/ifs_analysis_perturbed_ic_ablation.zarr);
+#   sweep = the 16-init subset (00 UTC day 3 and 12 UTC day 6 of each production month block; an
+#   earlier selection grid, not in the paper); full = all 112 production inits.
 #   MAX_CONCURRENT env (default 30) caps concurrent+pending rev1_<model>_ inference jobs; a
 #   larger pending pool gives the backfill scheduler more candidates.
 #   DRY_RUN=1 prints the jobs only.
 #   ONLY_INIT=<YYYYMMDD_HHMM> restricts the run to one init.
+#   TIME_OVERRIDE=<HH:MM:SS> replaces the per-model wall time (first AIFS run of an uncached CDS date).
 # ---------------------------------------------------------------------------
 set -uo pipefail
 
-MODEL="${1:?usage: submit_revision_runs.sh <sfno|aurora|aifs|graphcast> <arm> [sweep|full]}"
-ARM="${2:?arm: ic_rc_a<A> | ic_rfp_a<A> | ar1_t<TAU>}"
-MODE="${3:-sweep}"
+MODEL="${1:?usage: submit_revision_runs.sh <sfno|aurora|aifs|graphcast> <arm> [ablation|sweep|full]}"
+ARM="${2:?arm: ic_only | ic_rc_a<A> | ic_rfp_a<A> | ar1_t<TAU>}"
+MODE="${3:-ablation}"
 MAX_CONCURRENT="${MAX_CONCURRENT:-30}"
 DRY_RUN="${DRY_RUN:-0}"
 
@@ -39,6 +43,7 @@ LOG_DIR=$STORE/baseline_logs
 WORKDIR=/workspace/ai-models-ensembles
 PARTITION="${PARTITION:-auto}"
 IC_ZARR=/capstor/store/cscs/swissai/ab016/IFS/ifs_analysis_perturbed_ic.zarr
+[[ "$MODE" == ablation ]] && IC_ZARR=$STORE/inputs/ifs_analysis_perturbed_ic_ablation.zarr
 WB2_DIR=/capstor/store/cscs/swissai/weatherbench
 BETA_JSON=$STORE/analysis/revision1/rfp_beta.json
 SCRATCH_CACHE=${AIENS_SCRATCH:-/iopsstor/scratch/cscs/$USER}/e2s_cache
@@ -60,8 +65,13 @@ case "$MODEL" in
              SIGMA_F=0.01; FRESH=GRAPHCAST; FRESH_EXTRA=""; FRESH_CLI="" ;;
   *) echo "unknown model '$MODEL'"; exit 1 ;;
 esac
+TIME="${TIME_OVERRIDE:-$TIME}"   # e.g. a first run that has to fetch uncached CDS inputs
 
 case "$ARM" in
+  ic_only)
+    # unchanged IFS-ENS perturbed analyses, no weight noise (as the production *_ic_only runs)
+    RUN_ENV=""
+    RUN_CLI="--weight-magnitude 0 --ic-zarr ${IC_ZARR}" ;;
   ic_rc_a*)
     AMP="${ARM#ic_rc_a}"
     RUN_ENV="IC_METHOD=eda_recentred IC_AMPLITUDE=${AMP}"
@@ -99,7 +109,8 @@ LEAD_HOURS=240; NUM_MEMBERS=10; SEED=42; OUTPUT_LEVELS="500,850"
 OUTPUT_VARS="10m_u_component_of_wind,10m_v_component_of_wind,2m_temperature,geopotential,mean_sea_level_pressure,specific_humidity,temperature,u_component_of_wind,v_component_of_wind"
 
 INITS=()
-for ws in 2023-01-02 2023-04-02 2023-07-02 2023-10-02 2024-01-02 2024-04-02 2024-07-02 2024-10-02; do
+[[ "$MODE" == ablation ]] && INITS=(2023-05-15T00:00 2023-08-15T00:00 2024-02-15T00:00 2024-11-15T00:00)
+[[ "$MODE" == ablation ]] || for ws in 2023-01-02 2023-04-02 2023-07-02 2023-10-02 2024-01-02 2024-04-02 2024-07-02 2024-10-02; do
     for off in 0 1 2 3 4 5 6; do
         d=$(date -d "${ws} + ${off} days" +%Y-%m-%d)
         for hh in "00:00" "12:00"; do

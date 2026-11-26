@@ -3,7 +3,7 @@
   \centering \small
   \setlength{\tabcolsep}{4pt}
   \renewcommand{\arraystretch}{1.12}
-  \caption{Initial-condition amplitude sweep against weight noise, on the 16 initialisations of the sweep subset (Table~\ref{tab:grids}), 10 members each. IC-only arms carry no weight noise; $\alpha$ multiplies the re-centred IFS-ENS perturbation or the scaled random-field perturbation (section~\sssref{sec:methods-framework}{sec:methods-ic-aug}). CRPSS is the variable mean over the seven paper variables; spread/RMSE is the mean over the twelve (variable, level) channels of the ensemble spread over the ensemble-mean RMSE (1 = calibrated). \textbf{Bold}: best 240\,h CRPSS per backbone.}
+  \caption{Initial-condition amplitude sweep against weight noise on the 4 initialisations of the ablation grid (Table~\ref{tab:grids}), the grid on which $\sigma$ was chosen, 10 members each, with the IFS-ENS perturbed analyses used unchanged for reference. The amplitude with the best 240\,h CRPSS, the criterion used for $\sigma$, is then run on the production grid (Fig.~\ref{fig:ic-vs-weight}). IC-only arms carry no weight noise; $\alpha$ multiplies the re-centred IFS-ENS perturbation or the scaled random-field perturbation (section~\sssref{sec:methods-framework}{sec:methods-ic-aug}). CRPSS is the variable mean over the seven paper variables; spread/RMSE is the mean over the twelve (variable, level) channels of the ensemble spread over the ensemble-mean RMSE (1 = calibrated). \textbf{Bold}: best 240\,h CRPSS per backbone.}
   \label{tab:ic-sweep}
   \begin{tabular}{@{}l l rrrr rr@{}}
     \toprule
@@ -12,48 +12,44 @@
     & \textbf{Arm} & 6\,h & 24\,h & 120\,h & 240\,h & 24\,h & 240\,h \\
     \midrule
     \multicolumn{8}{@{}l}{\textbf{AIFS}} \\
-      & weight-only (production) & 0.881 & 0.789 & 0.541 & \textbf{0.222} & 0.50 & 0.98 \\
-      & IC-only, IFS-ENS unchanged & 0.809 & 0.758 & 0.487 & 0.181 & 0.53 & 0.76 \\
-      & IC-only, re-centred IFS-ENS, $\alpha=1$ & 0.891 & 0.790 & 0.515 & 0.194 & 0.60 & 0.78 \\
-      & IC-only, re-centred IFS-ENS, $\alpha=2$ & 0.872 & 0.797 & 0.517 & 0.208 & 1.03 & 0.88 \\
-      & IC-only, re-centred IFS-ENS, $\alpha=4$ & 0.809 & 0.762 & 0.446 & 0.175 & 1.39 & 0.91 \\
-      & IC-only, random field, $\alpha=1$ & 0.881 & 0.784 & 0.513 & 0.210 & 1.10 & 0.88 \\
-      & IC-only, random field, $\alpha=2$ & 0.852 & 0.758 & 0.447 & 0.180 & 1.53 & 0.92 \\
-      & IC-only, random field, $\alpha=4$ & 0.768 & 0.669 & 0.328 & 0.130 & 1.73 & 0.93 \\
-      & weight+IC & 0.811 & 0.772 & 0.522 & 0.212 & 0.68 & 1.00 \\
+      & weight-only (production) & 0.884 & 0.793 & 0.537 & 0.204 & 0.50 & 0.95 \\
+      & IC-only, IFS-ENS unchanged & 0.820 & 0.778 & 0.526 & 0.188 & 0.57 & 0.78 \\
+      & IC-only, re-centred IFS-ENS, $\alpha=1$ & 0.893 & 0.794 & 0.514 & 0.197 & 0.61 & 0.79 \\
+      & IC-only, re-centred IFS-ENS, $\alpha=2$ & 0.873 & 0.800 & 0.528 & \textbf{0.212} & 1.06 & 0.90 \\
+      & IC-only, re-centred IFS-ENS, $\alpha=4$ & 0.811 & 0.764 & 0.462 & 0.180 & 1.43 & 0.91 \\
+      & IC-only, random field, $\alpha=1$ & 0.883 & 0.789 & 0.521 & 0.212 & 1.11 & 0.89 \\
+      & IC-only, random field, $\alpha=2$ & 0.855 & 0.763 & 0.454 & 0.169 & 1.55 & 0.91 \\
+      & IC-only, random field, $\alpha=4$ & 0.771 & 0.674 & 0.333 & 0.121 & 1.75 & 0.92 \\
     \midrule
     \multicolumn{8}{@{}l}{\textbf{GraphCast}} \\
-      & weight-only (production) & 0.852 & 0.748 & 0.479 & \textbf{0.161} & 0.42 & 0.94 \\
-      & IC-only, IFS-ENS unchanged & 0.776 & 0.728 & 0.473 & 0.156 & 0.51 & 0.79 \\
-      & IC-only, re-centred IFS-ENS, $\alpha=1$ & 0.869 & 0.759 & 0.450 & 0.110 & 0.58 & 0.75 \\
-      & IC-only, re-centred IFS-ENS, $\alpha=2$ & 0.850 & 0.770 & 0.470 & 0.157 & 1.02 & 0.87 \\
-      & IC-only, re-centred IFS-ENS, $\alpha=4$ & 0.779 & 0.728 & 0.413 & 0.153 & 1.37 & 0.93 \\
-      & IC-only, random field, $\alpha=1$ & 0.859 & 0.752 & 0.447 & 0.131 & 1.05 & 0.85 \\
-      & IC-only, random field, $\alpha=2$ & 0.833 & 0.731 & 0.391 & 0.123 & 1.50 & 0.91 \\
-      & IC-only, random field, $\alpha=4$ & 0.747 & 0.642 & 0.281 & 0.079 & 1.75 & 0.91 \\
-      & weight+IC & 0.778 & 0.737 & 0.482 & 0.144 & 0.63 & 0.99 \\
+      & weight-only (production) & 0.856 & 0.755 & 0.487 & 0.190 & 0.43 & 0.99 \\
+      & IC-only, IFS-ENS unchanged & 0.792 & 0.754 & 0.511 & 0.167 & 0.59 & 0.82 \\
+      & IC-only, re-centred IFS-ENS, $\alpha=1$ & 0.872 & 0.766 & 0.475 & 0.165 & 0.61 & 0.82 \\
+      & IC-only, re-centred IFS-ENS, $\alpha=2$ & 0.852 & 0.774 & 0.496 & \textbf{0.195} & 1.05 & 0.92 \\
+      & IC-only, re-centred IFS-ENS, $\alpha=4$ & 0.779 & 0.731 & 0.438 & 0.156 & 1.42 & 0.93 \\
+      & IC-only, random field, $\alpha=1$ & 0.863 & 0.759 & 0.465 & 0.154 & 1.06 & 0.88 \\
+      & IC-only, random field, $\alpha=2$ & 0.837 & 0.738 & 0.404 & 0.136 & 1.52 & 0.92 \\
+      & IC-only, random field, $\alpha=4$ & 0.751 & 0.648 & 0.292 & 0.095 & 1.77 & 0.92 \\
     \midrule
     \multicolumn{8}{@{}l}{\textbf{Aurora}} \\
-      & weight-only (production) & 0.897 & 0.785 & 0.467 & 0.138 & 0.53 & 0.95 \\
-      & IC-only, IFS-ENS unchanged & 0.791 & 0.751 & 0.399 & 0.068 & 0.62 & 0.83 \\
-      & IC-only, re-centred IFS-ENS, $\alpha=1$ & 0.900 & 0.793 & 0.417 & 0.071 & 0.70 & 0.83 \\
-      & IC-only, re-centred IFS-ENS, $\alpha=2$ & 0.864 & 0.794 & 0.431 & 0.100 & 1.14 & 0.92 \\
-      & IC-only, re-centred IFS-ENS, $\alpha=4$ & 0.783 & 0.741 & 0.373 & 0.077 & 1.41 & 0.95 \\
-      & IC-only, random field, $\alpha=1$ & 0.893 & 0.780 & 0.414 & 0.091 & 1.13 & 0.91 \\
-      & IC-only, random field, $\alpha=2$ & 0.856 & 0.751 & 0.366 & 0.087 & 1.56 & 0.97 \\
-      & IC-only, random field, $\alpha=4$ & 0.761 & 0.653 & 0.263 & 0.043 & 1.72 & 0.95 \\
-      & weight+IC & 0.792 & 0.764 & 0.460 & \textbf{0.142} & 0.76 & 0.98 \\
+      & weight-only (production) & 0.899 & 0.787 & 0.499 & \textbf{0.151} & 0.53 & 0.96 \\
+      & IC-only, IFS-ENS unchanged & 0.800 & 0.756 & 0.424 & 0.092 & 0.63 & 0.87 \\
+      & IC-only, re-centred IFS-ENS, $\alpha=1$ & 0.900 & 0.794 & 0.446 & 0.088 & 0.71 & 0.86 \\
+      & IC-only, re-centred IFS-ENS, $\alpha=2$ & 0.864 & 0.793 & 0.452 & 0.106 & 1.14 & 0.94 \\
+      & IC-only, re-centred IFS-ENS, $\alpha=4$ & 0.783 & 0.739 & 0.388 & 0.078 & 1.43 & 0.96 \\
+      & IC-only, random field, $\alpha=1$ & 0.895 & 0.782 & 0.438 & 0.103 & 1.13 & 0.93 \\
+      & IC-only, random field, $\alpha=2$ & 0.859 & 0.754 & 0.376 & 0.079 & 1.57 & 0.95 \\
+      & IC-only, random field, $\alpha=4$ & 0.765 & 0.658 & 0.270 & 0.034 & 1.75 & 0.94 \\
     \midrule
     \multicolumn{8}{@{}l}{\textbf{SFNO}} \\
-      & weight-only (production) & 0.845 & 0.725 & 0.385 & \textbf{0.122} & 0.49 & 0.93 \\
-      & IC-only, IFS-ENS unchanged & 0.781 & 0.700 & 0.302 & 0.039 & 0.46 & 0.76 \\
-      & IC-only, re-centred IFS-ENS, $\alpha=1$ & 0.860 & 0.721 & 0.309 & 0.048 & 0.49 & 0.76 \\
-      & IC-only, re-centred IFS-ENS, $\alpha=2$ & 0.849 & 0.742 & 0.375 & 0.102 & 0.86 & 0.89 \\
-      & IC-only, re-centred IFS-ENS, $\alpha=4$ & 0.792 & 0.724 & 0.365 & 0.107 & 1.25 & 0.94 \\
-      & IC-only, random field, $\alpha=1$ & 0.852 & 0.726 & 0.359 & 0.094 & 0.89 & 0.88 \\
-      & IC-only, random field, $\alpha=2$ & 0.831 & 0.718 & 0.357 & 0.106 & 1.38 & 0.94 \\
-      & IC-only, random field, $\alpha=4$ & 0.750 & 0.641 & 0.284 & 0.083 & 1.69 & 0.96 \\
-      & weight+IC & 0.785 & 0.721 & 0.390 & 0.120 & 0.64 & 0.95 \\
+      & weight-only (production) & 0.847 & 0.727 & 0.396 & \textbf{0.145} & 0.50 & 0.97 \\
+      & IC-only, IFS-ENS unchanged & 0.789 & 0.708 & 0.333 & 0.070 & 0.47 & 0.80 \\
+      & IC-only, re-centred IFS-ENS, $\alpha=1$ & 0.862 & 0.724 & 0.331 & 0.070 & 0.49 & 0.80 \\
+      & IC-only, re-centred IFS-ENS, $\alpha=2$ & 0.851 & 0.745 & 0.393 & 0.130 & 0.87 & 0.92 \\
+      & IC-only, re-centred IFS-ENS, $\alpha=4$ & 0.792 & 0.726 & 0.382 & 0.115 & 1.27 & 0.93 \\
+      & IC-only, random field, $\alpha=1$ & 0.855 & 0.729 & 0.371 & 0.110 & 0.89 & 0.89 \\
+      & IC-only, random field, $\alpha=2$ & 0.834 & 0.722 & 0.369 & 0.109 & 1.38 & 0.94 \\
+      & IC-only, random field, $\alpha=4$ & 0.753 & 0.646 & 0.292 & 0.084 & 1.71 & 0.96 \\
     \bottomrule
   \end{tabular}
 \end{table}

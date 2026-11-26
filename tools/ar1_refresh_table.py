@@ -1,66 +1,78 @@
-"""Frozen versus refreshed versus AR(1) weight noise on the 16-init subset.
+"""Frozen versus temporally correlated (AR(1)) versus refreshed weight noise (Table tab:ar1).
 
-For SFNO, Aurora and AIFS: the frozen production baseline, refresh-every-20
-(the *_p6c_reseed runs) and AR(1) noise with decorrelation times of 4 and 12
-steps (*_ar1_t4, *_ar1_t12), all budget-matched or production sigma as in
-section 3b(2), scored on the same 16 initialisations. Columns: variable-mean
-CRPSS at 24/120/240 h, twelve-channel spread/RMSE at 24/240 h, and the
-spatial-mean SSR at 240 h.
+For SFNO, Aurora and AIFS, as for sigma and the IC amplitude: the decorrelation time is selected on the 4
+ablation initialisations (frozen production pick, AR(1) with tau = 4 and 12 steps; best 240 h CRPSS,
+tools/select_on_ablation_grid.py), and the selected AR(1) setting is compared on the 112-init production
+grid with the frozen pick and refresh-every-20 (*_p6c_reseed). Columns: variable-mean CRPSS at 24/120/240 h,
+twelve-channel spread/RMSE at 24/240 h and the spatial-mean SSR at 240 h.
 
 Output: figures/ar1_refresh_table.tex
 """
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _env import FIGURES  # noqa: E402
-from compute_per_init_scores import SWEEP_INITS  # noqa: E402
-from revision_scores import crpss, load, spread_rmse, ssr_spatial, subset  # noqa: E402
+from _env import ANALYSIS, FIGURES  # noqa: E402
+from revision_scores import SCORES, SCORES_ABL, crpss, load, spread_rmse, ssr_spatial  # noqa: E402
 
 BACKBONES = {
     "sfno": ("sfno_modes10", "SFNO"),
     "aurora": ("aurora_encoder", "Aurora"),
     "aifs": ("aifs_perturbed", "AIFS"),
 }
-INITS = [t.isoformat() for t in SWEEP_INITS]
+TAU_LABEL = {4: r"AR(1), $\tau=1$ day", 12: r"AR(1), $\tau=3$ days"}
+
+
+def values(name: str, dirs, n_expected: int) -> list[float]:
+    ens, mem = load("ens", name, dirs=dirs), load("mem", name, dirs=dirs)
+    if ens.init.nunique() != n_expected:
+        raise SystemExit(f"{name}: {ens.init.nunique()} inits, expected {n_expected}")
+    return [
+        crpss(ens, 24),
+        crpss(ens, 120),
+        crpss(ens, 240),
+        spread_rmse(ens, 24),
+        spread_rmse(ens, 240),
+        ssr_spatial(mem, 240),
+    ]
+
+
+def fmt(lab: str, v: list[float]) -> str:
+    return rf"  & {lab} & {v[0]:.3f} & {v[1]:.3f} & {v[2]:.3f} & {v[3]:.2f} & {v[4]:.2f} & {v[5]:.2f} \\"
 
 
 def main() -> None:
+    best = json.loads((ANALYSIS / "revision1" / "ablation_best.json").read_text())
     lines = []
     for bb, (prod, pretty) in BACKBONES.items():
-        arms = [
+        tau = best[bb]["ar1"]
+        lines.append(
+            rf"\multicolumn{{8}}{{@{{}}l}}{{\textbf{{{pretty}}}, ablation grid (4 initialisations)}} \\"
+        )
+        for lab, name in (
+            ("frozen (production)", prod),
+            (TAU_LABEL[4], f"{bb}_ar1_t4"),
+            (TAU_LABEL[12], f"{bb}_ar1_t12"),
+        ):
+            v = values(name, (SCORES_ABL,), 4)
+            mark = r"\,$^{\star}$" if name == f"{bb}_ar1_t{tau}" else ""
+            lines.append(fmt(lab + mark, v))
+            print(f"{pretty:7s} abl  {lab:28s} " + " ".join(f"{x:.3f}" for x in v))
+        lines.append(
+            rf"\multicolumn{{8}}{{@{{}}l}}{{\textbf{{{pretty}}}, production grid (112 initialisations)}} \\"
+        )
+        for lab, name in (
             ("frozen (production)", prod),
             ("refresh every 20 steps", f"{bb}_p6c_reseed"),
-            (r"AR(1), $\tau=1$ day", f"{bb}_ar1_t4"),
-            (r"AR(1), $\tau=3$ days", f"{bb}_ar1_t12"),
-        ]
-        lines.append(rf"\multicolumn{{8}}{{@{{}}l}}{{\textbf{{{pretty}}}}} \\")
-        for lab, name in arms:
-            try:
-                ens = subset(load("ens", name), INITS)
-                mem = subset(load("mem", name), INITS)
-            except FileNotFoundError:
-                print(f"missing {name}")
-                continue
-            v = [
-                crpss(ens, 24),
-                crpss(ens, 120),
-                crpss(ens, 240),
-                spread_rmse(ens, 24),
-                spread_rmse(ens, 240),
-                ssr_spatial(mem, 240),
-            ]
-            print(
-                f"{pretty:7s} {lab:28s} n={ens.init.nunique():3d} "
-                + " ".join(f"{x:.3f}" for x in v)
-            )
-            lines.append(
-                rf"  & {lab} & {v[0]:.3f} & {v[1]:.3f} & {v[2]:.3f} & {v[3]:.2f} & "
-                rf"{v[4]:.2f} & {v[5]:.2f} \\"
-            )
+            (TAU_LABEL[tau], f"{bb}_ar1_t{tau}"),
+        ):
+            v = values(name, (SCORES,), 112)
+            lines.append(fmt(lab, v))
+            print(f"{pretty:7s} prod {lab:28s} " + " ".join(f"{x:.3f}" for x in v))
         lines.append(r"\midrule")
     lines = lines[:-1]
     tex = [
@@ -69,9 +81,11 @@ def main() -> None:
         r"  \centering \small",
         r"  \setlength{\tabcolsep}{4pt}",
         r"  \renewcommand{\arraystretch}{1.12}",
-        r"  \caption{Frozen, refreshed, and temporally correlated (AR(1)) weight noise on"
-        r" the 16 initialisations of the sweep subset (Table~\ref{tab:grids}). Refresh and"
-        r" AR(1) noise act on the production tensor group; their $\sigma$ follows"
+        r"  \caption{Frozen, temporally correlated (AR(1)), and refreshed weight noise. As for"
+        r" $\sigma$, the decorrelation time is chosen on the 4 initialisations of the ablation grid"
+        r" by the best 240\,h CRPSS ($^{\star}$) and then run on the 112 initialisations of the"
+        r" production grid (Table~\ref{tab:grids}). AR(1) and refresh noise act on the production"
+        r" tensor group; their $\sigma$ follows"
         r" section~\sssref{sec:methods-framework}{sec:methods-phase6}. CRPSS is the variable"
         r" mean; spread/RMSE is the twelve-channel mean of the per-pixel ensemble spread over"
         r" the ensemble-mean RMSE; SSR$^{\mathrm{sp}}$ is the spatial-mean spread-skill ratio"

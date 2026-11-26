@@ -3,7 +3,8 @@
 One column per backbone; top row variable-mean CRPSS, bottom row twelve-channel
 spread/RMSE, against lead time to 240 h. Arms: the weight-only production
 baseline, the unchanged IFS-ENS IC-only arm, the re-centred IFS-ENS and the
-random-field IC-only arms at their selected amplitude (ic_sweep_best_alpha.json),
+random-field IC-only arms at their selected amplitude (ablation_best.json, chosen on the 4
+ablation inits),
 and weight+IC. Every arm is scored on the initialisations common to all arms of
 its backbone.
 
@@ -43,7 +44,7 @@ STYLE = {
 
 
 def main() -> None:
-    best = json.loads((ANALYSIS / "revision1" / "ic_sweep_best_alpha.json").read_text())
+    best = json.loads((ANALYSIS / "revision1" / "ablation_best.json").read_text())
     fig, axes = plt.subplots(2, 4, figsize=(15, 6.8), sharex=True)
     summary = {}
     for j, (bb, prod, pretty) in enumerate(BACKBONES):

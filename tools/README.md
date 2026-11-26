@@ -32,7 +32,7 @@ Conventions:
 | `milton/figures_milton.py`, `milton/plot_aifs_wt_vs_ic_spread.py` | `milton_F1..F5`, `milton_F9_*` | see [milton/README.md](milton/README.md) |
 | `plot_spread_rmse_vs_lead.py` | `spread_rmse_vs_lead.pdf` (revision 1) | `analysis/revision1/scores/ens_*.csv` (`compute_per_init_scores.py`) |
 | `member_bias_and_stability.py` | `member_bias.pdf`, `stability_table.tex` (revision 1) | `analysis/revision1/scores/{ens,mem}_*.csv` |
-| `plot_ic_vs_weight.py` | `ic_vs_weight.pdf` (revision 1) | `analysis/revision1/scores/ens_*.csv` of the full-grid IC arms + `ic_sweep_best_alpha.json` |
+| `plot_ic_vs_weight.py` | `ic_vs_weight.pdf` (revision 1) | `analysis/revision1/scores/ens_*.csv` of the full-grid IC arms + `ablation_best.json` |
 
 ## Paper tables
 
@@ -45,15 +45,17 @@ Conventions:
 | `patch_calibration_lsd.py [--write]` | LSD cells of `calibration_basis_table.tex` | per-run `energy_ratios_3d_*` CSVs |
 | `make_ic_decomp_table.py` | `ic_decomp_table.tex` | `data/ic_decomp_4bb.csv` |
 | `make_rival_validation_table.py` | `rival_validation_table.tex` | `analysis/per_init_crps_production_v2.csv` + per-init climatology JSON |
-| `ic_sweep_table.py` | `ic_sweep_table.tex` + `analysis/revision1/ic_sweep_best_alpha.json` (revision 1) | `analysis/revision1/scores{,_sweep}/ens_*.csv` + per-init climatology JSON |
-| `ar1_refresh_table.py` | `ar1_refresh_table.tex` (revision 1) | `analysis/revision1/scores{,_sweep}/{ens,mem}_*.csv` |
-| `ic_vs_weight_bootstrap.py` | `analysis/revision1/ic_vs_weight_bootstrap.json` + stdout: block-bootstrap CIs of the weight-vs-IC and AR(1)-vs-frozen CRPSS gaps quoted in sections 4c/4d (revision 1) | `analysis/revision1/scores{,_sweep}/ens_*.csv` + `ic_sweep_best_alpha.json` |
+| `select_on_ablation_grid.py` | `analysis/revision1/ablation_best.json`: IC amplitude and AR(1) tau with the best 240 h CRPSS on the 4 ablation inits (revision 1) | `analysis/revision1/scores_ablation/ens_*.csv` |
+| `ic_sweep_table.py` | `ic_sweep_table.tex` (`--grid ablation`, revision 1); `--grid sweep`: `ic_sweep16_table.tex` + `ic_sweep16_best_alpha.json`, 16-init sweep, not in the paper | `analysis/revision1/scores_ablation/` (`scores_sweep/` + `scores/`) `ens_*.csv` + climatology JSONs |
+| `ar1_refresh_table.py` | `ar1_refresh_table.tex` (revision 1) | `analysis/revision1/scores{_ablation,}/{ens,mem}_*.csv` + `ablation_best.json` |
+| `ic_vs_weight_bootstrap.py` | `analysis/revision1/ic_vs_weight_bootstrap.json` + stdout: block-bootstrap CIs of the weight-vs-IC and AR(1)-vs-frozen CRPSS gaps quoted in sections 4c/4d (revision 1) | `analysis/revision1/scores/ens_*.csv` + `ablation_best.json` |
 
 ## Compute jobs (Clariden, via `submit_*.sh`)
 
 - Revision 1: `compute_per_init_scores.py` (per-init CRPS/MSE/variance/member means/KE for any arm set),
-  `calibrate_rfp_amplitude.py` (random-field beta), `submit_revision_runs.sh` (inference arms, see
-  `docs/EXPERIMENTS.md`).
+  `calibrate_rfp_amplitude.py` (random-field beta; `--tr/--pr/--ln-ps` for the norm constants),
+  `submit_revision_runs.sh` (inference arms, see `docs/EXPERIMENTS.md`), `fetch_ic_ablation_dates.py` (IFS-ENS
+  perturbed analyses of the 4 ablation inits from MARS, then `fill_ic_perturbed_levels.py`).
 - CRPS / CRPSS: `compute_per_init_crps.py`, `compute_climatology_crps_vs_eval.py`,
   `compute_climatology_1990_2019.py`, `crpss_common_sample.py`, `block_bootstrap_crpss.py`,
   `calibration_crpss.py`, `compute_perturbation_uplift.py` (+ `submit_uplift_multilead.sh`).

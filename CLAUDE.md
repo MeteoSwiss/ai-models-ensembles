@@ -53,9 +53,10 @@ and `.claude/` (see `.claude/README.md`) hold the condensed conventions and the 
   (8 per-module sbatch; NEVER without an experiment: that submits 100+ jobs); intercomp `evaluate_baselines.sh intercompare`.
 - SFNO SIGSEGV escape hatch: `PER_INIT=1 bash scripts/submit_all_inference.sh ...`. AIFS/AIFS-ENS: CDS ICs, keep the
   persistent cache `$STORE/e2s_cache_backup` (only copy, do not delete). History: `.claude/reference/project-conventions.md`.
-- Revision arms: `tools/submit_revision_runs.sh <model> <arm> [sweep|full]`, arms `ic_rc_a<A>` (IFS-ENS pert. re-centred
-  on ERA5), `ic_rfp_a<A>` (random fields, beta in `analysis/revision1/rfp_beta.json`), `ar1_t<TAU>`; scores
-  `tools/compute_per_init_scores.py`. Details `docs/EXPERIMENTS.md` (Revision 1).
+- Revision arms: `tools/submit_revision_runs.sh <model> <arm> [ablation|sweep|full]`, arms `ic_only`, `ic_rc_a<A>`
+  (IFS-ENS pert. re-centred on ERA5), `ic_rfp_a<A>` (random fields, beta in `analysis/revision1/rfp_beta.json`),
+  `ar1_t<TAU>`. Amplitude and tau chosen on the 4 ablation inits like sigma (`tools/select_on_ablation_grid.py` ->
+  `ablation_best.json`), then run on 112; scores `tools/compute_per_init_scores.py`. Details `docs/EXPERIMENTS.md`.
 - Eval modules: maps, wd_kde, energy_spectra (LSD), multivariate (bivariate), probabilistic (CRPS/SSR),
   deterministic (RMSE), ssim, fss. ETS dropped 2026-05-27.
 

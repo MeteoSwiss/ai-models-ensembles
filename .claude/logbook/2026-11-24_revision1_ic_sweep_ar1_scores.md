@@ -2,6 +2,10 @@ Revision 1 experiments: tuned IC-only arms (re-centred IFS-ENS, random fields), 
 
 # Revision 1: IC arms, AR(1) weight noise, diagnostics
 
+> Superseded for the IC amplitude and the AR(1) decorrelation time: both are now selected on the 4 ablation
+> inits, like sigma, and the 16-init sweep below is not in the paper. See
+> `2026-11-26_revision1_ablation_grid_selection.md`. The code, diagnostics and the other results stand.
+
 ## Code
 - `e2s_data.py`: `AdditivePerturbedSource` + `eda_recentred_pert` (IFS-ENS member 5m+1 minus 50-member
   mean, added to the ERA5 base analysis at both input times; the IC store keeps all 50 members in one

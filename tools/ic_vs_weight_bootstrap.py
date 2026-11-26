@@ -2,11 +2,11 @@
 
 1. Full production grid (112 inits), per backbone: weight-only production baseline minus the
    unchanged IFS-ENS, the re-centred IFS-ENS and the random-field IC-only arms (selected alpha,
-   ic_sweep_best_alpha.json) and the weight+IC arm.
-2. Sweep subset (16 inits, two per month block): AR(1) weight noise (tau = 4 and 12 steps) minus
-   the frozen production baseline, for SFNO, Aurora and AIFS.
-Same method as block_bootstrap_crpss.py: the 8 month blocks (14 inits each on the full grid,
-2 on the sweep subset) are resampled with replacement, the same blocks for both arms, and the
+   ablation_best.json, chosen on the 4 ablation inits) and the weight+IC arm.
+2. Full grid: the selected AR(1) weight noise and refresh-every-20 minus the frozen production
+   baseline, for SFNO, Aurora and AIFS.
+Same method as block_bootstrap_crpss.py: the 8 month blocks (14 inits each) are resampled with
+replacement, the same blocks for both arms, and the
 climatology denominator is held at its all-init value. CRPSS conventions as in
 revision_scores.py (3D variables average 500 and 850 hPa first, then the 7 variables).
 
@@ -22,8 +22,7 @@ import json
 import numpy as np
 
 from _env import ANALYSIS
-from compute_per_init_scores import SWEEP_INITS
-from revision_scores import SCORES, VARS_2D, VARS_3D, clim, crpss, load, subset
+from revision_scores import SCORES, VARS_2D, VARS_3D, clim, crpss, load
 
 BACKBONES = {
     "aifs": "aifs_perturbed",
@@ -64,7 +63,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--B", type=int, default=10000)
     args = ap.parse_args()
-    best = json.loads((ANALYSIS / "revision1" / "ic_sweep_best_alpha.json").read_text())
+    best = json.loads((ANALYSIS / "revision1" / "ablation_best.json").read_text())
     rng = np.random.default_rng(0)
     result = {}
     for bb, prod in BACKBONES.items():
@@ -91,19 +90,19 @@ def main() -> None:
                     f"{bb:9s} {lead:3d} h  weight-only minus {k:20s} {g['gap']:+.3f} [{g['lo']:+.3f}, {g['hi']:+.3f}]"
                     f"  n={len(inits)}"
                 )
-    inits = sorted(t.isoformat() for t in SWEEP_INITS)
-    draws = block_draws(inits, rng, args.B)
-    for bb in ("sfno", "aurora", "aifs"):
-        ref = subset(load("ens", BACKBONES[bb], dirs=(SCORES,)), inits)
-        for tau in (4, 12):
-            d = load("ens", f"{bb}_ar1_t{tau}")
+    for bb in ("sfno", "aurora", "aifs"):  # selected AR(1) tau and refresh vs frozen, full grid
+        ref = load("ens", BACKBONES[bb], dirs=(SCORES,))
+        for name in (f"{bb}_ar1_t{best[bb]['ar1']}", f"{bb}_p6c_reseed"):
+            d = load("ens", name, dirs=(SCORES,))
+            inits = sorted(set(ref.init) & set(d.init))
+            draws = block_draws(inits, rng, args.B)
             for lead in LEADS:
                 g = gap(
                     per_init(ref, lead, inits) - per_init(d, lead, inits), draws, len(inits)
                 )  # > 0: AR(1) better
-                result[bb].setdefault(f"ar1_t{tau}", {})[lead] = g
+                result[bb].setdefault(name, {})[lead] = g
                 print(
-                    f"{bb:9s} {lead:3d} h  AR(1) tau={tau:2d} minus frozen {g['gap']:+.3f} "
+                    f"{bb:9s} {lead:3d} h  {name} minus frozen {g['gap']:+.3f} "
                     f"[{g['lo']:+.3f}, {g['hi']:+.3f}]  n={len(inits)}"
                 )
     out = ANALYSIS / "revision1" / "ic_vs_weight_bootstrap.json"

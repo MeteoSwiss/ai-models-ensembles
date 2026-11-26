@@ -25,7 +25,15 @@ from _env import ANALYSIS
 
 SCORES = ANALYSIS / "revision1" / "scores"
 SCORES_SWEEP = ANALYSIS / "revision1" / "scores_sweep"
+SCORES_ABL = ANALYSIS / "revision1" / "scores_ablation"
 CLIM = Path(__file__).resolve().parent / "data" / "crps_clim_eval_1990_2019_per_init.json"
+CLIM_ABLATION = Path(__file__).resolve().parent / "data" / "crps_clim_eval_ablation_1990_2019.json"
+ABLATION_ISO = [
+    "2023-05-15T00:00:00",
+    "2023-08-15T00:00:00",
+    "2024-02-15T00:00:00",
+    "2024-11-15T00:00:00",
+]
 VARS_2D = ["2m_temperature", "mean_sea_level_pressure"]
 VARS_3D = [
     "geopotential",
@@ -38,9 +46,16 @@ _clim = None
 
 
 def clim() -> dict:
+    """Per-init climatology CRPS. For the 4 ablation inits only the 4-init mean is stored
+    (crps_clim_eval_ablation_1990_2019.json, the denominator of the ablation tables); it is entered for
+    each of them, which is exact for a CRPSS over all four together, the only way they are used."""
     global _clim
     if _clim is None:
         _clim = json.load(open(CLIM))
+        abl = json.load(open(CLIM_ABLATION))
+        for key, by_lead in abl.items():
+            for lead, v in by_lead.items():
+                _clim.setdefault(key, {}).setdefault(lead, {}).update({i: v for i in ABLATION_ISO})
     return _clim
 
 

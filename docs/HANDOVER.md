@@ -24,12 +24,13 @@ CSCS access then.
   diagnostics (`figures/ens_anom/`, 50-member runs), a GraphCast refresh run, and this handover
   (pinned environments, vendored data, docs, agent memory).
 - Revision 1 (branch `revision-1`) adds: IC-only arms with an amplitude sweep (IFS-ENS perturbations
-  re-centred on ERA5, random-field perturbations), AR(1) weight noise, a per-init scorer, calibration,
+  re-centred on ERA5, random-field perturbations) and AR(1) weight noise, both selected on the 4 ablation inits
+  like sigma and then run on the 112 production inits, a per-init scorer, calibration,
   member-bias and stability diagnostics, and corrections of the submitted text and figures. Runs, tools and
   results: [EXPERIMENTS.md](EXPERIMENTS.md#revision-1-experiments-release-v110) and
-  `.claude/logbook/2026-11-24_revision1_ic_sweep_ar1_scores.md`; outputs in `$STORE/baselines/*_ic_r*`,
+  `.claude/logbook/2026-11-26_revision1_ablation_grid_selection.md`; outputs in `$STORE/baselines/*_ic_r*`,
   `*_ar1_*` and `$STORE/analysis/revision1/`.
-- Nothing is running (2026-11-25); all outputs are in `$STORE/analysis/` and `tools/data/`.
+- Nothing is running (2026-11-26); all outputs are in `$STORE/analysis/` and `tools/data/`.
 
 ## 2. Where everything is
 
