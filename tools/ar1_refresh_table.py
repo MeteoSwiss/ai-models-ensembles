@@ -86,10 +86,10 @@ def main() -> None:
         r" by the best 240\,h CRPSS ($^{\star}$) and then run on the 112 initialisations of the"
         r" production grid (Table~\ref{tab:grids}). AR(1) and refresh noise act on the production"
         r" tensor group; their $\sigma$ follows"
-        r" section~\sssref{sec:methods-framework}{sec:methods-phase6}. CRPSS is the variable"
-        r" mean; spread/RMSE is the twelve-channel mean of the per-pixel ensemble spread over"
-        r" the ensemble-mean RMSE; SSR$^{\mathrm{sp}}$ is the spatial-mean spread-skill ratio"
-        r" (appendix~\ref{appendix:metrics}). For all three, 1 is calibrated.}",
+        r" section~\sssref{sec:methods-framework}{sec:methods-phase6}. CRPSS and the spatial-mean"
+        r" spread-skill ratio SSR$^{\mathrm{sp}}$ (appendix~\ref{appendix:metrics}) are means over"
+        r" the seven variables; spread/RMSE is the twelve-channel mean of the per-pixel ensemble"
+        r" spread over the ensemble-mean RMSE. For all three, 1 is calibrated.}",
         r"  \label{tab:ar1}",
         r"  \begin{tabular}{@{}l l rrr rr r@{}}",
         r"    \toprule",

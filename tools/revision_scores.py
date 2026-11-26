@@ -111,12 +111,13 @@ def spread_rmse(df: pd.DataFrame, lead: int) -> float:
 
 
 def ssr_spatial(mem: pd.DataFrame, lead: int) -> float:
-    """Twelve-channel mean of the spatial-mean SSR from per-member global means."""
+    """Spatial-mean SSR from per-member global means, mean over the seven paper variables (levels 500 and
+    850 averaged first), as the body-text values of Fig. tier1b."""
     d = mem[(mem.lead == lead) & (mem.variable != "kinetic_energy")].dropna(subset=["spatial_mean"])
     if d.empty:
         return float("nan")
-    out = []
-    for _, g in d.groupby(["variable", "level"]):
+    ssr = {}
+    for (var, lvl), g in d.groupby(["variable", "level"]):
         per = g.groupby("init").agg(
             v=("spatial_mean", lambda x: x.var(ddof=1)),
             mu=("spatial_mean", "mean"),
@@ -125,5 +126,10 @@ def ssr_spatial(mem: pd.DataFrame, lead: int) -> float:
         )
         spread2 = (per.v * (per.m + 1) / per.m).mean()
         err2 = ((per.mu - per.y) ** 2).mean()
-        out.append(np.sqrt(spread2 / err2))
-    return float(np.mean(out))
+        ssr[(var, lvl)] = np.sqrt(spread2 / err2)
+    per_var = [ssr[(v, -1)] for v in VARS_2D if (v, -1) in ssr]
+    for v in VARS_3D:
+        lv = [ssr[(v, p)] for p in (500, 850) if (v, p) in ssr]
+        if lv:
+            per_var.append(float(np.mean(lv)))
+    return float(np.mean(per_var)) if len(per_var) == 7 else float("nan")
