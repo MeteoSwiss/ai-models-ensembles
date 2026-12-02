@@ -8,8 +8,8 @@ CSCS access then.
 
 - Paper: "Stochastically Perturbed Weights: Ensembles from Deterministic Machine-Learning Weather Models"
   (Adamov, Fuhrer, Knutti, Schemm). Submitted to AMS Artificial Intelligence for the Earth Systems (AIES);
-  the technical-check return was fixed and resubmitted 2026-09-18. Revision 1 is on branch `revision-1`
-  (code and paper), to be merged into `main` and tagged `v1.1.0` when it is submitted.
+  the technical-check return was fixed and resubmitted 2026-09-18. Revision 1 was submitted in December 2026;
+  its code is release `v1.1.0` (= `f20e72d`, merged into `main`).
   Preprint on arXiv (physics.ao-ph, cross-list cs.LG).
 - Reviews: after revision 1 a co-author takes over further rounds and all correspondence and becomes corresponding author with
   the journal; they get access to the Overleaf project and the private paper repo. Journal-process details,
@@ -23,7 +23,7 @@ CSCS access then.
   column in the Milton track figure, talk figures (`figures/talk/`, `figures/slides/`), member-distribution
   diagnostics (`figures/ens_anom/`, 50-member runs), a GraphCast refresh run, and this handover
   (pinned environments, vendored data, docs, agent memory).
-- Revision 1 (branch `revision-1`) adds: IC-only arms with an amplitude sweep (IFS-ENS perturbations
+- Revision 1 (release `v1.1.0`) adds: IC-only arms with an amplitude sweep (IFS-ENS perturbations
   re-centred on ERA5, random-field perturbations) and AR(1) weight noise, both selected on the 4 ablation inits
   like sigma and then run on the 112 production inits, a per-init scorer, calibration,
   member-bias and stability diagnostics, and corrections of the submitted text and figures. Runs, tools and
@@ -80,7 +80,7 @@ reorganise or delete anything, ask CSCS (or the `s83` project PI) to transfer ow
 
 ## 4. Open items
 
-Done in revision 1 (branch `revision-1`): the Whitaker et al. related-work sentence, the GraphCast
+Done in revision 1 (release `v1.1.0`): the Whitaker et al. related-work sentence, the GraphCast
 weight-space refresh claim (`baselines/graphcast_p6c_reseed` now in the refresh figure), Milton F3/F4/F8
 regenerated at 300 dpi, the corrected Milton F9, and the text and citation items listed for Paper II in the
 thesis repo's `UPSTREAM_ISSUES.md`.

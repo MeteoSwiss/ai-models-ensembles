@@ -13,7 +13,7 @@ and `.claude/` (see `.claude/README.md`) hold the condensed conventions and the 
 ## Status
 - Paper submitted (AMS AIES, resubmitted after technical check 2026-09-18). Release `v1.0.0` (= `69e3f9f`) =
   submitted results; do not move it. Revision 1 code (IC-only comparison, AR(1) weight noise, calibration and
-  member-bias diagnostics) is branch `revision-1`, to be tagged `v1.1.0`; paper notes gitignored under
+  member-bias diagnostics) is release `v1.1.0` (= `f20e72d`, on main 2026-12-02); paper notes gitignored under
   `.claude/*/paper/`.
 - Original author unreachable from December 2026. Data stays on Clariden, owned by `sadamov`, readable by group
   `s83`. Open items: `docs/HANDOVER.md` section 4.
