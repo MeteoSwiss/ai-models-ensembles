@@ -11,7 +11,7 @@ Humans start at `README.md` and `docs/` (HANDOVER, EXPERIMENTS, DATA, REPRODUCIN
 and `.claude/` (see `.claude/README.md`) hold the condensed conventions and the logbook of findings.
 
 ## Status
-- Paper submitted (AMS AIES, resubmitted after technical check 2026-09-18). Release `v1.0.0` (= `69e3f9f`) =
+- Paper submitted (AMS AIES, resubmitted after technical check 2026-09-18; revision 1 submitted 2026-12-02). Release `v1.0.0` (= `69e3f9f`) =
   submitted results; do not move it. Revision 1 code (IC-only comparison, AR(1) weight noise, calibration and
   member-bias diagnostics) is release `v1.1.0` (= `f20e72d`, on main 2026-12-02); paper notes gitignored under
   `.claude/*/paper/`.
